@@ -58,7 +58,7 @@ namespace BL2_Test_Loot_Rando
             typeof(Control).InvokeMember("DoubleBuffered", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.SetProperty, null, six_life_tlp, [true]);
 
 
-            seed_dgv.Tag = new Sorting_Data() { dgv = seed_dgv, col_name = "date_modified_col", col_sorting_list = [] };
+            seed_dgv.Tag = new Sorting_Data() { dgv = seed_dgv, col_name = "seed_col_filename", col_sorting_list = [] };
             weap_dgv.Tag = new Sorting_Data() { dgv = weap_dgv, col_name = "weap_col_name", col_sorting_list = [] };
             item_dgv.Tag = new Sorting_Data() { dgv = item_dgv, col_name = "item_col_name", col_sorting_list = [] };
             area_dgv.Tag = new Sorting_Data() { dgv = area_dgv, col_name = "area_col_name", col_sorting_list = [] };
