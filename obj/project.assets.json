@@ -53,23 +53,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Nick.poirier\\.nuget\\packages\\": {},
+    "C:\\Users\\Nick\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Nick.poirier\\Dropbox\\Loot Rando\\BL2_Data\\BL2_Data\\BL2_Data.csproj",
+      "projectUniqueName": "C:\\Users\\Nick\\Dropbox\\Loot Rando\\BL2_Data\\BL2_Data\\BL2_Data.csproj",
       "projectName": "BL2_Data",
-      "projectPath": "C:\\Users\\Nick.poirier\\Dropbox\\Loot Rando\\BL2_Data\\BL2_Data\\BL2_Data.csproj",
-      "packagesPath": "C:\\Users\\Nick.poirier\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Nick.poirier\\Dropbox\\Loot Rando\\BL2_Data\\BL2_Data\\obj\\",
+      "projectPath": "C:\\Users\\Nick\\Dropbox\\Loot Rando\\BL2_Data\\BL2_Data\\BL2_Data.csproj",
+      "packagesPath": "C:\\Users\\Nick\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Nick\\Dropbox\\Loot Rando\\BL2_Data\\BL2_Data\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Nick.poirier\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Nick\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -121,26 +121,12 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
-        "downloadDependencies": [
-          {
-            "name": "Microsoft.AspNetCore.App.Ref",
-            "version": "[8.0.12, 8.0.12]"
-          },
-          {
-            "name": "Microsoft.NETCore.App.Ref",
-            "version": "[8.0.12, 8.0.12]"
-          },
-          {
-            "name": "Microsoft.WindowsDesktop.App.Ref",
-            "version": "[8.0.12, 8.0.12]"
-          }
-        ],
         "frameworkReferences": {
           "Microsoft.NETCore.App": {
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.102/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.101/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
