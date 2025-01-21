@@ -1,10 +1,7 @@
 ﻿using BL2;
 using Newtonsoft.Json;
-using System;
 using System.ComponentModel;
-using System.Net;
 using System.Reflection;
-using System.Security.Policy;
 using System.Text.RegularExpressions;
 
 namespace BL2_Test_Loot_Rando
@@ -14,7 +11,7 @@ namespace BL2_Test_Loot_Rando
         public const string beta_version = " BETA 7 ";
         public const string build_date = " (built Jan 18, 2025) ";
 
-        static readonly HttpClient http_client = new HttpClient();
+        static readonly HttpClient http_client = new();
         
         private static string filename_regex = @"([a-zA-Z0-9]{5})-([a-zA-Z0-9]{5})-([a-zA-Z0-9]{5})\.txt";
 
@@ -26,7 +23,7 @@ namespace BL2_Test_Loot_Rando
         public string bl2_seeds_folder = String.Empty;
         public string bl2_selected_seed_full_path = String.Empty;
 
-        public Char_Class currently_selected_char_class;
+        public Char_Class currently_selected_char_class = Char_Class.NOT_SET;
 
         public Color selected_highlite_color = SystemColors.ActiveCaption;
 

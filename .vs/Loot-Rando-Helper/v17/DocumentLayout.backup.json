@@ -1,14 +1,16 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Nick.poirier\\Dropbox\\Loot Rando\\Loot-Rando-Helper\\",
+  "WorkspaceRootPath": "C:\\Users\\Nick\\Dropbox\\Loot Rando\\Loot-Rando-Helper\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{208AE86C-F91D-42B1-B9E5-972EB9BDF427}|Loot-Rando-Helper\\Loot-Rando-Helper.csproj|c:\\users\\nick.poirier\\dropbox\\loot rando\\loot-rando-helper\\loot-rando-helper\\main_form.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{208AE86C-F91D-42B1-B9E5-972EB9BDF427}|Loot-Rando-Helper\\Loot-Rando-Helper.csproj|c:\\users\\nick\\dropbox\\loot rando\\loot-rando-helper\\loot-rando-helper\\main_form.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{208AE86C-F91D-42B1-B9E5-972EB9BDF427}|Loot-Rando-Helper\\Loot-Rando-Helper.csproj|solutionrelative:loot-rando-helper\\main_form.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{208AE86C-F91D-42B1-B9E5-972EB9BDF427}|Loot-Rando-Helper\\Loot-Rando-Helper.csproj|c:\\users\\nick.poirier\\dropbox\\loot rando\\loot-rando-helper\\loot-rando-helper\\main_form.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{208AE86C-F91D-42B1-B9E5-972EB9BDF427}|Loot-Rando-Helper\\Loot-Rando-Helper.csproj|solutionrelative:loot-rando-helper\\main_form.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{0D4CC1D1-115F-4589-8949-2764E187BB66}|..\\BL2_Data\\BL2_Data\\BL2_Data.csproj|c:\\users\\nick\\dropbox\\loot rando\\bl2_data\\bl2_data\\loot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4CC1D1-115F-4589-8949-2764E187BB66}|..\\BL2_Data\\BL2_Data\\BL2_Data.csproj|c:\\users\\nick\\dropbox\\loot rando\\bl2_data\\bl2_data\\bl2_data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,7 +20,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
@@ -26,28 +28,42 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Main_Form.cs",
-              "DocumentMoniker": "C:\\Users\\Nick.poirier\\Dropbox\\Loot Rando\\Loot-Rando-Helper\\Loot-Rando-Helper\\Main_Form.cs",
-              "RelativeDocumentMoniker": "Loot-Rando-Helper\\Main_Form.cs",
-              "ToolTip": "C:\\Users\\Nick.poirier\\Dropbox\\Loot Rando\\Loot-Rando-Helper\\Loot-Rando-Helper\\Main_Form.cs",
-              "RelativeToolTip": "Loot-Rando-Helper\\Main_Form.cs",
-              "ViewState": "AgIAAC4AAAAAAAAAAAAgwDwAAABdAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "Loot.cs",
+              "DocumentMoniker": "C:\\Users\\Nick\\Dropbox\\Loot Rando\\BL2_Data\\BL2_Data\\Loot.cs",
+              "RelativeDocumentMoniker": "..\\BL2_Data\\BL2_Data\\Loot.cs",
+              "ToolTip": "C:\\Users\\Nick\\Dropbox\\Loot Rando\\BL2_Data\\BL2_Data\\Loot.cs",
+              "RelativeToolTip": "..\\BL2_Data\\BL2_Data\\Loot.cs",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAuwKAAAAA+AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T23:42:49.498Z",
+              "WhenOpened": "2025-01-21T01:51:21.837Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Main_Form.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\Nick.poirier\\Dropbox\\Loot Rando\\Loot-Rando-Helper\\Loot-Rando-Helper\\Main_Form.cs",
+              "DocumentIndex": 0,
+              "Title": "Main_Form.cs",
+              "DocumentMoniker": "C:\\Users\\Nick\\Dropbox\\Loot Rando\\Loot-Rando-Helper\\Loot-Rando-Helper\\Main_Form.cs",
               "RelativeDocumentMoniker": "Loot-Rando-Helper\\Main_Form.cs",
-              "ToolTip": "C:\\Users\\Nick.poirier\\Dropbox\\Loot Rando\\Loot-Rando-Helper\\Loot-Rando-Helper\\Main_Form.cs [Design]",
-              "RelativeToolTip": "Loot-Rando-Helper\\Main_Form.cs [Design]",
+              "ToolTip": "C:\\Users\\Nick\\Dropbox\\Loot Rando\\Loot-Rando-Helper\\Loot-Rando-Helper\\Main_Form.cs",
+              "RelativeToolTip": "Loot-Rando-Helper\\Main_Form.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAA2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T23:41:43.072Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-01-21T01:47:55.832Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BL2_Data.cs",
+              "DocumentMoniker": "C:\\Users\\Nick\\Dropbox\\Loot Rando\\BL2_Data\\BL2_Data\\BL2_Data.cs",
+              "RelativeDocumentMoniker": "..\\BL2_Data\\BL2_Data\\BL2_Data.cs",
+              "ToolTip": "C:\\Users\\Nick\\Dropbox\\Loot Rando\\BL2_Data\\BL2_Data\\BL2_Data.cs",
+              "RelativeToolTip": "..\\BL2_Data\\BL2_Data\\BL2_Data.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-21T01:47:12.851Z",
+              "EditorCaption": ""
             }
           ]
         }
