@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BL2_Data")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+453070218b92a52bab3096085285a89e737d01b0")]
 [assembly: System.Reflection.AssemblyProductAttribute("BL2_Data")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BL2_Data")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
