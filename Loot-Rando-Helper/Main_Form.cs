@@ -12,7 +12,7 @@ namespace BL2_Test_Loot_Rando
         public const string build_date = " (built Jan 18, 2025) ";
 
         static readonly HttpClient http_client = new();
-        
+
         private static string filename_regex = @"([a-zA-Z0-9]{5})-([a-zA-Z0-9]{5})-([a-zA-Z0-9]{5})\.txt";
 
         public string text_to_search = String.Empty;
@@ -131,7 +131,19 @@ namespace BL2_Test_Loot_Rando
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
-        private async void load_web_seed_button_Click(object sender, EventArgs e)
+        private void mopi_seed_button_Click(object sender, EventArgs e)
+        {
+            web_seed_tb.Text = "https://gist.github.com/mopioid/788480a71d3c276d0b80e683f82b74d8";
+        }
+
+        // --------------------------------------------------------------------------------------------------------------------------------------------
+        private void foo_seed_button_Click(object sender, EventArgs e)
+        {
+            web_seed_tb.Text = "https://gist.github.com/NickPoirier/60729e9e740e1e1738096341edacbc2e";
+        }
+
+        // --------------------------------------------------------------------------------------------------------------------------------------------
+        private async void Add_Web_Seed_button_Click(object sender, EventArgs e)
         {
             if (String.IsNullOrEmpty(web_seed_tb.Text) || !web_seed_tb.Text.StartsWith("https://gist.github.com"))
                 return;
@@ -161,12 +173,18 @@ namespace BL2_Test_Loot_Rando
                             string path_to_exe = Path.GetDirectoryName(new Uri(Assembly.GetExecutingAssembly().Location).LocalPath);
                             string local_file_full_path = Path.Combine(path_to_exe, "web seeds", Path.GetFileName(download_link));
 
-                            using var stream = await http_client.GetStreamAsync(new Uri(download_link));
-                            using var file_stream = new FileStream(local_file_full_path, FileMode.Create);
-                            await stream.CopyToAsync(file_stream);
+                            if (File.Exists(local_file_full_path))
+                                File.Delete(local_file_full_path);
 
-                            Thread.Sleep(1000);
-                            Add_Seed_To_DGV(local_file_full_path);
+                            using (var stream = await http_client.GetStreamAsync(new Uri(download_link)))
+                            {
+                                using (var file_stream = new FileStream(local_file_full_path, FileMode.Create))
+                                {
+                                    await stream.CopyToAsync(file_stream);
+                                }
+                            }
+
+                            Add_Seed_To_DGV(local_file_full_path, true);
                         }
                     }
                 }
@@ -542,6 +560,7 @@ namespace BL2_Test_Loot_Rando
                 area_maps_lv.Items[0].Selected = true;
         }
 
+
         // --------------------------------------------------------------------------------------------------------------------------------------------
         public void Add_Map_To_ListView(Map map)
         {
@@ -752,7 +771,7 @@ namespace BL2_Test_Loot_Rando
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
-        public void Add_Seed_To_DGV(string full_file_path)
+        public void Add_Seed_To_DGV(string full_file_path, bool select_this_seed = false)
         {
             int retry = 0;
             Seed? seed = null;
@@ -760,20 +779,27 @@ namespace BL2_Test_Loot_Rando
             do
             {
                 seed = new Seed(full_file_path);
-                
+
                 if (seed != null && !String.IsNullOrEmpty(seed.error_msg))
                     Thread.Sleep(1000);
 
             } while (retry++ < 5 && (seed != null && String.IsNullOrEmpty(seed.error_msg)));
-            
+
             if (seed != null && String.IsNullOrEmpty(seed.error_msg))
             {
                 object[] cells = seed.Get_Details_Row();
                 seed_dgv.Rows.Add(cells);
                 seed_dgv.Rows[seed_dgv.Rows.Count - 1].Tag = seed;
 
-                seed_dgv.ClearSelection();
-                seed_dgv.CurrentCell = null;
+                if (select_this_seed)
+                {
+                    seed_dgv.CurrentCell = seed_dgv.Rows[seed_dgv.Rows.Count - 1].Cells[0];
+                }
+                else
+                {
+                    seed_dgv.ClearSelection();
+                    seed_dgv.CurrentCell = null;
+                }
             }
         }
 

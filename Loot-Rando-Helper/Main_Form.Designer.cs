@@ -54,6 +54,8 @@
             seed_col_items = new DataGridViewTextBoxColumn();
             seed_col_nothings = new DataGridViewTextBoxColumn();
             seed_col_hints = new DataGridViewTextBoxColumn();
+            mopi_seed_button = new Button();
+            foo_seed_button = new Button();
             label31 = new Label();
             web_seed_tb = new TextBox();
             load_web_seed_button = new Button();
@@ -427,6 +429,8 @@
             // 
             // found_seeds_sc.Panel2
             // 
+            found_seeds_sc.Panel2.Controls.Add(mopi_seed_button);
+            found_seeds_sc.Panel2.Controls.Add(foo_seed_button);
             found_seeds_sc.Panel2.Controls.Add(label31);
             found_seeds_sc.Panel2.Controls.Add(web_seed_tb);
             found_seeds_sc.Panel2.Controls.Add(load_web_seed_button);
@@ -515,22 +519,42 @@
             seed_col_hints.ReadOnly = true;
             seed_col_hints.SortMode = DataGridViewColumnSortMode.Programmatic;
             // 
+            // mopi_seed_button
+            // 
+            mopi_seed_button.Location = new Point(358, 90);
+            mopi_seed_button.Name = "mopi_seed_button";
+            mopi_seed_button.Size = new Size(98, 47);
+            mopi_seed_button.TabIndex = 29;
+            mopi_seed_button.Text = "Mopi's\r\nSeed";
+            mopi_seed_button.UseVisualStyleBackColor = true;
+            mopi_seed_button.Click += mopi_seed_button_Click;
+            // 
+            // foo_seed_button
+            // 
+            foo_seed_button.Location = new Point(244, 90);
+            foo_seed_button.Name = "foo_seed_button";
+            foo_seed_button.Size = new Size(98, 47);
+            foo_seed_button.TabIndex = 28;
+            foo_seed_button.Text = "Foo's\r\nSeed";
+            foo_seed_button.UseVisualStyleBackColor = true;
+            foo_seed_button.Click += foo_seed_button_Click;
+            // 
             // label31
             // 
             label31.AutoSize = true;
-            label31.Location = new Point(259, 104);
+            label31.Location = new Point(499, 99);
             label31.Name = "label31";
-            label31.Size = new Size(153, 19);
+            label31.Size = new Size(90, 38);
             label31.TabIndex = 27;
-            label31.Text = "GitHub Seed URL:";
+            label31.Text = "GitHub\r\nSeed URL:";
+            label31.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // web_seed_tb
             // 
-            web_seed_tb.Location = new Point(429, 101);
+            web_seed_tb.Location = new Point(595, 106);
             web_seed_tb.Name = "web_seed_tb";
-            web_seed_tb.Size = new Size(892, 26);
+            web_seed_tb.Size = new Size(726, 26);
             web_seed_tb.TabIndex = 26;
-            web_seed_tb.Text = "https://gist.github.com/NickPoirier/60729e9e740e1e1738096341edacbc2e";
             // 
             // load_web_seed_button
             // 
@@ -538,9 +562,9 @@
             load_web_seed_button.Name = "load_web_seed_button";
             load_web_seed_button.Size = new Size(212, 48);
             load_web_seed_button.TabIndex = 25;
-            load_web_seed_button.Text = "Load GitHub Seed";
+            load_web_seed_button.Text = "Add GitHub Seed";
             load_web_seed_button.UseVisualStyleBackColor = true;
-            load_web_seed_button.Click += load_web_seed_button_Click;
+            load_web_seed_button.Click += Add_Web_Seed_button_Click;
             // 
             // seed_browse_button
             // 
@@ -3250,5 +3274,7 @@
         private Label label31;
         private TextBox web_seed_tb;
         private Button load_web_seed_button;
+        private Button mopi_seed_button;
+        private Button foo_seed_button;
     }
 }
