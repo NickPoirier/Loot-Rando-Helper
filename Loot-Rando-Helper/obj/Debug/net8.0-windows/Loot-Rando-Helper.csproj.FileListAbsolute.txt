@@ -44,3 +44,4 @@ C:\Users\Nick\Dropbox\Loot Rando\Loot-Rando-Helper\Loot-Rando-Helper\bin\Debug\n
 C:\Users\Nick\Dropbox\Loot Rando\Loot-Rando-Helper\Loot-Rando-Helper\obj\Debug\net8.0-windows\Loot-Ran.EE85EF5B.Up2Date
 C:\Users\Nick\Dropbox\Loot Rando\Loot-Rando-Helper\Loot-Rando-Helper\obj\Debug\net8.0-windows\Loot-Rando-Helper.genruntimeconfig.cache
 C:\Users\Nick\Dropbox\Loot Rando\Loot-Rando-Helper\Loot-Rando-Helper\obj\Debug\net8.0-windows\ref\Loot-Rando-Helper.dll
+C:\Users\Nick\Dropbox\Loot Rando\Loot-Rando-Helper\Loot-Rando-Helper\bin\Debug\net8.0-windows\Octokit.dll

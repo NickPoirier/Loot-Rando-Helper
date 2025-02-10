@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "Aey23/MSNkg=",
+  "dgSpecHash": "eLqmzXF+Tyc=",
   "success": true,
   "projectFilePath": "C:\\Users\\Nick\\Dropbox\\Loot Rando\\Loot-Rando-Helper\\Loot-Rando-Helper\\Loot-Rando-Helper.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Nick\\.nuget\\packages\\fody\\6.9.1\\fody.6.9.1.nupkg.sha512",
+    "C:\\Users\\Nick\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512",
     "C:\\Users\\Nick\\.nuget\\packages\\octokit\\14.0.0\\octokit.14.0.0.nupkg.sha512"
   ],
   "logs": []
