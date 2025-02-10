@@ -43,12 +43,13 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="Octokit" Version="14.0.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\BL2_Data\BL2_Data\BL2_Data.csproj" />
+    <Reference Include="BL2_Data">
+      <HintPath>..\..\BL2_Data\BL2_Data\bin\Release\net8.0\BL2_Data.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup>
