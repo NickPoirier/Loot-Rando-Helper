@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Loot-Rando-Helper")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1237deaa960b6f4c6d749b5e6d3d6bb38b50b4d9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3782b555ad8fa3ea7a14756d2ccfca5165846ac4")]
 [assembly: System.Reflection.AssemblyProductAttribute("Loot-Rando-Helper")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Loot-Rando-Helper")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
