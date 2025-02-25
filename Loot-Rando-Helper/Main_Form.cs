@@ -8,8 +8,8 @@ namespace BL2_Test_Loot_Rando
 {
     public partial class Main_Form : Form
     {
-        public const string beta_version = " BETA 7 ";
-        public const string build_date = " (built Jan 18, 2025) ";
+        public const string beta_version = " BETA 8 ";
+        public const string build_date = " (built Feb 25, 2025) ";
 
         static readonly HttpClient http_client = new();
 
@@ -20,7 +20,7 @@ namespace BL2_Test_Loot_Rando
         public BL2_Data? bl2 = null;
         public List<string>? bl2_steam_folders;
         public string bl2_root_folder = String.Empty;
-        public string bl2_seeds_folder = String.Empty;
+        //public string bl2_seeds_folder = String.Empty;
         public string bl2_selected_seed_full_path = String.Empty;
 
         public Char_Class currently_selected_char_class = Char_Class.NOT_SET;
@@ -748,26 +748,32 @@ namespace BL2_Test_Loot_Rando
                         bl2_root_folder = sub_folders[0];
                         bl2_folder_rtb.Text = bl2_root_folder;
 
-                        string seeds_path = bl2_root_folder + @"\Binaries\Win32\Mods\LootRandomizer\Seeds";
-                        if (Path.Exists(seeds_path))
-                        {
-                            bl2_seeds_folder = seeds_path;
-                            seeds_folder_rtb.Text = seeds_path;
-
-                            var seed_files = Directory.GetFiles(seeds_path, "*.txt", SearchOption.TopDirectoryOnly);
-                            foreach (string full_file_path in seed_files)
-                            {
-                                Match match = Regex.Match(Path.GetFileName(full_file_path), filename_regex);
-                                if (match.Success)
-                                    Add_Seed_To_DGV(full_file_path);
-                            }
-                        }
+                        Process_Seeds_Folder(bl2_root_folder + @"\Binaries\Win32\Mods\LootRandomizer\Seeds");
+                        Process_Seeds_Folder(bl2_root_folder + @"\sdk_mods\LootRandomizer\Seeds");
                     }
                 }
             }
 
             if (seed_dgv.Rows.Count > 0)
                 seed_dgv.CurrentCell = seed_dgv.Rows[seed_dgv.Rows.Count - 1].Cells[0];
+        }
+
+        // --------------------------------------------------------------------------------------------------------------------------------------------
+        public void Process_Seeds_Folder(string folder_path)
+        {
+            if (Path.Exists(folder_path))
+            {
+                //bl2_seeds_folder = folder_path;
+                seeds_folder_rtb.Text += folder_path + Environment.NewLine;
+
+                var seed_files = Directory.GetFiles(folder_path, "*.txt", SearchOption.TopDirectoryOnly);
+                foreach (string full_file_path in seed_files)
+                {
+                    Match match = Regex.Match(Path.GetFileName(full_file_path), filename_regex);
+                    if (match.Success)
+                        Add_Seed_To_DGV(full_file_path);
+                }
+            }
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------

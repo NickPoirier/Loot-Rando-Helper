@@ -194,18 +194,6 @@
             item_col_options = new DataGridViewTextBoxColumn();
             weap_tp = new TabPage();
             weap_tlp = new TableLayoutPanel();
-            weap_panel = new Panel();
-            weap_show_not_found_rb = new RadioButton();
-            weap_show_found_rb = new RadioButton();
-            weap_show_all_rb = new RadioButton();
-            weap_sniper_button = new Button();
-            weap_smg_button = new Button();
-            weap_shotgun_button = new Button();
-            weap_launcher_button = new Button();
-            weap_pistol_button = new Button();
-            weap_ar_button = new Button();
-            weap_all_button = new Button();
-            weap_toggle_totals_button = new Button();
             weap_sc = new SplitContainer();
             all_weap_lv = new ListView();
             columnHeader5 = new ColumnHeader();
@@ -222,6 +210,18 @@
             weap_col_rate = new DataGridViewTextBoxColumn();
             weap_col_hint = new DataGridViewTextBoxColumn();
             weap_col_options = new DataGridViewTextBoxColumn();
+            weap_panel = new Panel();
+            weap_show_not_found_rb = new RadioButton();
+            weap_show_found_rb = new RadioButton();
+            weap_show_all_rb = new RadioButton();
+            weap_sniper_button = new Button();
+            weap_smg_button = new Button();
+            weap_shotgun_button = new Button();
+            weap_launcher_button = new Button();
+            weap_pistol_button = new Button();
+            weap_ar_button = new Button();
+            weap_all_button = new Button();
+            weap_toggle_totals_button = new Button();
             seeds_tp = new TabPage();
             seed_tc = new TabControl();
             seed_tc_seed_tp = new TabPage();
@@ -335,12 +335,12 @@
             ((System.ComponentModel.ISupportInitialize)item_dgv).BeginInit();
             weap_tp.SuspendLayout();
             weap_tlp.SuspendLayout();
-            weap_panel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)weap_sc).BeginInit();
             weap_sc.Panel1.SuspendLayout();
             weap_sc.Panel2.SuspendLayout();
             weap_sc.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)weap_dgv).BeginInit();
+            weap_panel.SuspendLayout();
             seeds_tp.SuspendLayout();
             seed_tc.SuspendLayout();
             seed_tc_seed_tp.SuspendLayout();
@@ -364,7 +364,7 @@
             testing_tp.Controls.Add(six_life_tlp);
             testing_tp.Location = new Point(4, 44);
             testing_tp.Name = "testing_tp";
-            testing_tp.Size = new Size(1372, 923);
+            testing_tp.Size = new Size(1426, 763);
             testing_tp.TabIndex = 7;
             testing_tp.Text = "Test";
             testing_tp.UseVisualStyleBackColor = true;
@@ -420,16 +420,16 @@
             six_life_tlp.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
             six_life_tlp.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
             six_life_tlp.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
-            six_life_tlp.Size = new Size(1372, 923);
+            six_life_tlp.Size = new Size(1426, 763);
             six_life_tlp.TabIndex = 0;
             // 
             // label30
             // 
             label30.Dock = DockStyle.Fill;
             label30.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label30.Location = new Point(963, 784);
+            label30.Location = new Point(1000, 648);
             label30.Name = "label30";
-            label30.Size = new Size(404, 137);
+            label30.Size = new Size(421, 113);
             label30.TabIndex = 28;
             label30.Text = "label30";
             label30.TextAlign = ContentAlignment.MiddleCenter;
@@ -438,9 +438,9 @@
             // 
             label29.Dock = DockStyle.Fill;
             label29.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label29.Location = new Point(553, 784);
+            label29.Location = new Point(574, 648);
             label29.Name = "label29";
-            label29.Size = new Size(402, 137);
+            label29.Size = new Size(418, 113);
             label29.TabIndex = 27;
             label29.Text = "label29";
             label29.TextAlign = ContentAlignment.MiddleCenter;
@@ -449,9 +449,9 @@
             // 
             label28.Dock = DockStyle.Fill;
             label28.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label28.Location = new Point(143, 784);
+            label28.Location = new Point(148, 648);
             label28.Name = "label28";
-            label28.Size = new Size(402, 137);
+            label28.Size = new Size(418, 113);
             label28.TabIndex = 26;
             label28.Text = "label28";
             label28.TextAlign = ContentAlignment.MiddleCenter;
@@ -460,9 +460,9 @@
             // 
             label27.Dock = DockStyle.Fill;
             label27.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label27.Location = new Point(963, 646);
+            label27.Location = new Point(1000, 534);
             label27.Name = "label27";
-            label27.Size = new Size(404, 136);
+            label27.Size = new Size(421, 112);
             label27.TabIndex = 25;
             label27.Text = "label27";
             label27.TextAlign = ContentAlignment.MiddleCenter;
@@ -471,9 +471,9 @@
             // 
             label26.Dock = DockStyle.Fill;
             label26.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label26.Location = new Point(553, 646);
+            label26.Location = new Point(574, 534);
             label26.Name = "label26";
-            label26.Size = new Size(402, 136);
+            label26.Size = new Size(418, 112);
             label26.TabIndex = 24;
             label26.Text = "label26";
             label26.TextAlign = ContentAlignment.MiddleCenter;
@@ -482,9 +482,9 @@
             // 
             label25.Dock = DockStyle.Fill;
             label25.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label25.Location = new Point(143, 646);
+            label25.Location = new Point(148, 534);
             label25.Name = "label25";
-            label25.Size = new Size(402, 136);
+            label25.Size = new Size(418, 112);
             label25.TabIndex = 23;
             label25.Text = "label25";
             label25.TextAlign = ContentAlignment.MiddleCenter;
@@ -493,9 +493,9 @@
             // 
             label24.Dock = DockStyle.Fill;
             label24.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label24.Location = new Point(963, 508);
+            label24.Location = new Point(1000, 420);
             label24.Name = "label24";
-            label24.Size = new Size(404, 136);
+            label24.Size = new Size(421, 112);
             label24.TabIndex = 22;
             label24.Text = "label24";
             label24.TextAlign = ContentAlignment.MiddleCenter;
@@ -504,9 +504,9 @@
             // 
             label23.Dock = DockStyle.Fill;
             label23.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label23.Location = new Point(553, 508);
+            label23.Location = new Point(574, 420);
             label23.Name = "label23";
-            label23.Size = new Size(402, 136);
+            label23.Size = new Size(418, 112);
             label23.TabIndex = 21;
             label23.Text = "label23";
             label23.TextAlign = ContentAlignment.MiddleCenter;
@@ -515,9 +515,9 @@
             // 
             label22.Dock = DockStyle.Fill;
             label22.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label22.Location = new Point(143, 508);
+            label22.Location = new Point(148, 420);
             label22.Name = "label22";
-            label22.Size = new Size(402, 136);
+            label22.Size = new Size(418, 112);
             label22.TabIndex = 20;
             label22.Text = "label22";
             label22.TextAlign = ContentAlignment.MiddleCenter;
@@ -526,9 +526,9 @@
             // 
             label21.Dock = DockStyle.Fill;
             label21.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label21.Location = new Point(963, 370);
+            label21.Location = new Point(1000, 306);
             label21.Name = "label21";
-            label21.Size = new Size(404, 136);
+            label21.Size = new Size(421, 112);
             label21.TabIndex = 19;
             label21.Text = "label21";
             label21.TextAlign = ContentAlignment.MiddleCenter;
@@ -537,9 +537,9 @@
             // 
             label20.Dock = DockStyle.Fill;
             label20.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label20.Location = new Point(553, 370);
+            label20.Location = new Point(574, 306);
             label20.Name = "label20";
-            label20.Size = new Size(402, 136);
+            label20.Size = new Size(418, 112);
             label20.TabIndex = 18;
             label20.Text = "label20";
             label20.TextAlign = ContentAlignment.MiddleCenter;
@@ -548,9 +548,9 @@
             // 
             label19.Dock = DockStyle.Fill;
             label19.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label19.Location = new Point(143, 370);
+            label19.Location = new Point(148, 306);
             label19.Name = "label19";
-            label19.Size = new Size(402, 136);
+            label19.Size = new Size(418, 112);
             label19.TabIndex = 17;
             label19.Text = "label19";
             label19.TextAlign = ContentAlignment.MiddleCenter;
@@ -559,9 +559,9 @@
             // 
             label18.Dock = DockStyle.Fill;
             label18.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label18.Location = new Point(963, 232);
+            label18.Location = new Point(1000, 192);
             label18.Name = "label18";
-            label18.Size = new Size(404, 136);
+            label18.Size = new Size(421, 112);
             label18.TabIndex = 16;
             label18.Text = "label18";
             label18.TextAlign = ContentAlignment.MiddleCenter;
@@ -570,9 +570,9 @@
             // 
             label17.Dock = DockStyle.Fill;
             label17.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label17.Location = new Point(553, 232);
+            label17.Location = new Point(574, 192);
             label17.Name = "label17";
-            label17.Size = new Size(402, 136);
+            label17.Size = new Size(418, 112);
             label17.TabIndex = 15;
             label17.Text = "label17";
             label17.TextAlign = ContentAlignment.MiddleCenter;
@@ -581,9 +581,9 @@
             // 
             label16.Dock = DockStyle.Fill;
             label16.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label16.Location = new Point(143, 232);
+            label16.Location = new Point(148, 192);
             label16.Name = "label16";
-            label16.Size = new Size(402, 136);
+            label16.Size = new Size(418, 112);
             label16.TabIndex = 14;
             label16.Text = "label16";
             label16.TextAlign = ContentAlignment.MiddleCenter;
@@ -592,9 +592,9 @@
             // 
             label15.Dock = DockStyle.Fill;
             label15.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label15.Location = new Point(963, 94);
+            label15.Location = new Point(1000, 78);
             label15.Name = "label15";
-            label15.Size = new Size(404, 136);
+            label15.Size = new Size(421, 112);
             label15.TabIndex = 13;
             label15.Text = "label15";
             label15.TextAlign = ContentAlignment.MiddleCenter;
@@ -603,9 +603,9 @@
             // 
             label14.Dock = DockStyle.Fill;
             label14.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label14.Location = new Point(553, 94);
+            label14.Location = new Point(574, 78);
             label14.Name = "label14";
-            label14.Size = new Size(402, 136);
+            label14.Size = new Size(418, 112);
             label14.TabIndex = 12;
             label14.Text = "label14";
             label14.TextAlign = ContentAlignment.MiddleCenter;
@@ -614,9 +614,9 @@
             // 
             pictureBox2.Dock = DockStyle.Fill;
             pictureBox2.Image = Properties.Resources.gaige;
-            pictureBox2.Location = new Point(5, 97);
+            pictureBox2.Location = new Point(5, 81);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(130, 130);
+            pictureBox2.Size = new Size(135, 106);
             pictureBox2.SizeMode = PictureBoxSizeMode.CenterImage;
             pictureBox2.TabIndex = 6;
             pictureBox2.TabStop = false;
@@ -625,9 +625,9 @@
             // 
             pictureBox1.Dock = DockStyle.Fill;
             pictureBox1.Image = Properties.Resources.axton;
-            pictureBox1.Location = new Point(5, 235);
+            pictureBox1.Location = new Point(5, 195);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(130, 130);
+            pictureBox1.Size = new Size(135, 106);
             pictureBox1.SizeMode = PictureBoxSizeMode.CenterImage;
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
@@ -636,9 +636,9 @@
             // 
             pictureBox6.Dock = DockStyle.Fill;
             pictureBox6.Image = Properties.Resources.zero;
-            pictureBox6.Location = new Point(5, 373);
+            pictureBox6.Location = new Point(5, 309);
             pictureBox6.Name = "pictureBox6";
-            pictureBox6.Size = new Size(130, 130);
+            pictureBox6.Size = new Size(135, 106);
             pictureBox6.SizeMode = PictureBoxSizeMode.CenterImage;
             pictureBox6.TabIndex = 5;
             pictureBox6.TabStop = false;
@@ -647,9 +647,9 @@
             // 
             pictureBox3.Dock = DockStyle.Fill;
             pictureBox3.Image = Properties.Resources.krieg;
-            pictureBox3.Location = new Point(5, 511);
+            pictureBox3.Location = new Point(5, 423);
             pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(130, 130);
+            pictureBox3.Size = new Size(135, 106);
             pictureBox3.SizeMode = PictureBoxSizeMode.CenterImage;
             pictureBox3.TabIndex = 2;
             pictureBox3.TabStop = false;
@@ -658,9 +658,9 @@
             // 
             pictureBox5.Dock = DockStyle.Fill;
             pictureBox5.Image = Properties.Resources.sal;
-            pictureBox5.Location = new Point(5, 649);
+            pictureBox5.Location = new Point(5, 537);
             pictureBox5.Name = "pictureBox5";
-            pictureBox5.Size = new Size(130, 130);
+            pictureBox5.Size = new Size(135, 106);
             pictureBox5.SizeMode = PictureBoxSizeMode.CenterImage;
             pictureBox5.TabIndex = 4;
             pictureBox5.TabStop = false;
@@ -669,9 +669,9 @@
             // 
             pictureBox4.Dock = DockStyle.Fill;
             pictureBox4.Image = Properties.Resources.maya;
-            pictureBox4.Location = new Point(5, 787);
+            pictureBox4.Location = new Point(5, 651);
             pictureBox4.Name = "pictureBox4";
-            pictureBox4.Size = new Size(130, 131);
+            pictureBox4.Size = new Size(135, 107);
             pictureBox4.SizeMode = PictureBoxSizeMode.CenterImage;
             pictureBox4.TabIndex = 3;
             pictureBox4.TabStop = false;
@@ -680,9 +680,9 @@
             // 
             label7.Dock = DockStyle.Fill;
             label7.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label7.Location = new Point(143, 2);
+            label7.Location = new Point(148, 2);
             label7.Name = "label7";
-            label7.Size = new Size(402, 90);
+            label7.Size = new Size(418, 74);
             label7.TabIndex = 7;
             label7.Text = "Normal";
             label7.TextAlign = ContentAlignment.MiddleCenter;
@@ -691,9 +691,9 @@
             // 
             label11.Dock = DockStyle.Fill;
             label11.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label11.Location = new Point(553, 2);
+            label11.Location = new Point(574, 2);
             label11.Name = "label11";
-            label11.Size = new Size(402, 90);
+            label11.Size = new Size(418, 74);
             label11.TabIndex = 8;
             label11.Text = "TVHM";
             label11.TextAlign = ContentAlignment.MiddleCenter;
@@ -702,9 +702,9 @@
             // 
             label12.Dock = DockStyle.Fill;
             label12.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label12.Location = new Point(963, 2);
+            label12.Location = new Point(1000, 2);
             label12.Name = "label12";
-            label12.Size = new Size(404, 90);
+            label12.Size = new Size(421, 74);
             label12.TabIndex = 9;
             label12.Text = "UVHM";
             label12.TextAlign = ContentAlignment.MiddleCenter;
@@ -714,7 +714,7 @@
             six_life_random_button.Dock = DockStyle.Fill;
             six_life_random_button.Location = new Point(5, 5);
             six_life_random_button.Name = "six_life_random_button";
-            six_life_random_button.Size = new Size(130, 84);
+            six_life_random_button.Size = new Size(135, 68);
             six_life_random_button.TabIndex = 10;
             six_life_random_button.Text = "Randomize";
             six_life_random_button.UseVisualStyleBackColor = true;
@@ -724,9 +724,9 @@
             // 
             label13.Dock = DockStyle.Fill;
             label13.Font = new Font("Consolas", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label13.Location = new Point(143, 94);
+            label13.Location = new Point(148, 78);
             label13.Name = "label13";
-            label13.Size = new Size(402, 136);
+            label13.Size = new Size(418, 112);
             label13.TabIndex = 11;
             label13.Text = "label13";
             label13.TextAlign = ContentAlignment.MiddleCenter;
@@ -738,7 +738,7 @@
             search_tp.Location = new Point(4, 44);
             search_tp.Name = "search_tp";
             search_tp.Padding = new Padding(3);
-            search_tp.Size = new Size(1372, 923);
+            search_tp.Size = new Size(1426, 763);
             search_tp.TabIndex = 5;
             search_tp.Text = "Search";
             // 
@@ -761,7 +761,7 @@
             // sc3.Panel2
             // 
             sc3.Panel2.Controls.Add(sc2);
-            sc3.Size = new Size(1366, 917);
+            sc3.Size = new Size(1420, 757);
             sc3.SplitterDistance = 56;
             sc3.TabIndex = 7;
             // 
@@ -817,8 +817,8 @@
             // 
             sc2.Panel2.Controls.Add(tableLayoutPanel2);
             sc2.Panel2.Padding = new Padding(10);
-            sc2.Size = new Size(1366, 857);
-            sc2.SplitterDistance = 397;
+            sc2.Size = new Size(1420, 697);
+            sc2.SplitterDistance = 322;
             sc2.TabIndex = 6;
             // 
             // tableLayoutPanel1
@@ -834,7 +834,7 @@
             tableLayoutPanel1.RowCount = 2;
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel1.Size = new Size(1346, 377);
+            tableLayoutPanel1.Size = new Size(1400, 302);
             tableLayoutPanel1.TabIndex = 0;
             // 
             // label9
@@ -864,7 +864,7 @@
             meo_search_dgv.RowHeadersVisible = false;
             meo_search_dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             meo_search_dgv.ShowEditingIcon = false;
-            meo_search_dgv.Size = new Size(1340, 341);
+            meo_search_dgv.Size = new Size(1394, 266);
             meo_search_dgv.TabIndex = 6;
             meo_search_dgv.CellMouseDoubleClick += dgv_CellMouseDoubleClick;
             meo_search_dgv.ColumnHeaderMouseClick += dgv_ColumnHeaderMouseClick;
@@ -949,7 +949,7 @@
             tableLayoutPanel2.RowCount = 2;
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel2.Size = new Size(1346, 436);
+            tableLayoutPanel2.Size = new Size(1400, 351);
             tableLayoutPanel2.TabIndex = 0;
             // 
             // label10
@@ -987,7 +987,7 @@
             loot_search_dgv.RowHeadersVisible = false;
             loot_search_dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             loot_search_dgv.ShowEditingIcon = false;
-            loot_search_dgv.Size = new Size(1340, 400);
+            loot_search_dgv.Size = new Size(1394, 315);
             loot_search_dgv.TabIndex = 5;
             loot_search_dgv.ColumnHeaderMouseClick += dgv_ColumnHeaderMouseClick;
             loot_search_dgv.MouseClick += dgv_MouseClick;
@@ -1080,7 +1080,7 @@
             dupes_tp.Controls.Add(duplicates_sc);
             dupes_tp.Location = new Point(4, 44);
             dupes_tp.Name = "dupes_tp";
-            dupes_tp.Size = new Size(1372, 923);
+            dupes_tp.Size = new Size(1426, 763);
             dupes_tp.TabIndex = 6;
             dupes_tp.Text = "Duplicates";
             dupes_tp.UseVisualStyleBackColor = true;
@@ -1102,7 +1102,7 @@
             // 
             duplicates_sc.Panel2.AutoScroll = true;
             duplicates_sc.Panel2.Controls.Add(dupe_dgv);
-            duplicates_sc.Size = new Size(1372, 923);
+            duplicates_sc.Size = new Size(1426, 763);
             duplicates_sc.TabIndex = 0;
             // 
             // dupe_description_label
@@ -1131,7 +1131,7 @@
             dupe_dgv.RowHeadersVisible = false;
             dupe_dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dupe_dgv.ShowEditingIcon = false;
-            dupe_dgv.Size = new Size(1372, 869);
+            dupe_dgv.Size = new Size(1426, 709);
             dupe_dgv.TabIndex = 4;
             dupe_dgv.ColumnHeaderMouseClick += dgv_ColumnHeaderMouseClick;
             dupe_dgv.MouseClick += dgv_MouseClick;
@@ -1225,7 +1225,7 @@
             hint_tp.Location = new Point(4, 44);
             hint_tp.Name = "hint_tp";
             hint_tp.Padding = new Padding(3);
-            hint_tp.Size = new Size(1372, 923);
+            hint_tp.Size = new Size(1426, 763);
             hint_tp.TabIndex = 4;
             hint_tp.Text = "Hints";
             hint_tp.UseVisualStyleBackColor = true;
@@ -1245,8 +1245,8 @@
             // 
             hint_sc_1.Panel2.Controls.Add(hint_sc_3);
             hint_sc_1.Panel2.Margin = new Padding(3);
-            hint_sc_1.Size = new Size(1366, 917);
-            hint_sc_1.SplitterDistance = 302;
+            hint_sc_1.Size = new Size(1420, 757);
+            hint_sc_1.SplitterDistance = 249;
             hint_sc_1.TabIndex = 7;
             // 
             // hint_sc_2
@@ -1266,7 +1266,7 @@
             // 
             hint_sc_2.Panel2.AutoScroll = true;
             hint_sc_2.Panel2.Controls.Add(hint_dgv_2);
-            hint_sc_2.Size = new Size(1366, 302);
+            hint_sc_2.Size = new Size(1420, 249);
             hint_sc_2.SplitterDistance = 54;
             hint_sc_2.TabIndex = 6;
             // 
@@ -1296,7 +1296,7 @@
             hint_dgv_2.RowHeadersVisible = false;
             hint_dgv_2.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             hint_dgv_2.ShowEditingIcon = false;
-            hint_dgv_2.Size = new Size(1366, 244);
+            hint_dgv_2.Size = new Size(1420, 191);
             hint_dgv_2.TabIndex = 5;
             hint_dgv_2.ColumnHeaderMouseClick += dgv_ColumnHeaderMouseClick;
             hint_dgv_2.SelectionChanged += hint_dgv_2_SelectionChanged;
@@ -1370,7 +1370,7 @@
             // 
             hint_sc_3.Panel2.AutoScroll = true;
             hint_sc_3.Panel2.Controls.Add(hint_dgv);
-            hint_sc_3.Size = new Size(1366, 611);
+            hint_sc_3.Size = new Size(1420, 504);
             hint_sc_3.SplitterDistance = 53;
             hint_sc_3.TabIndex = 0;
             // 
@@ -1445,7 +1445,7 @@
             hint_dgv.RowHeadersVisible = false;
             hint_dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             hint_dgv.ShowEditingIcon = false;
-            hint_dgv.Size = new Size(1366, 554);
+            hint_dgv.Size = new Size(1420, 447);
             hint_dgv.TabIndex = 5;
             hint_dgv.ColumnHeaderMouseClick += dgv_ColumnHeaderMouseClick;
             hint_dgv.MouseClick += dgv_MouseClick;
@@ -1512,7 +1512,7 @@
             area_tp.Location = new Point(4, 44);
             area_tp.Name = "area_tp";
             area_tp.Padding = new Padding(3);
-            area_tp.Size = new Size(1352, 613);
+            area_tp.Size = new Size(1426, 763);
             area_tp.TabIndex = 3;
             area_tp.Text = "Areas";
             area_tp.UseVisualStyleBackColor = true;
@@ -1531,7 +1531,7 @@
             // 
             area_sc_1.Panel2.AutoScroll = true;
             area_sc_1.Panel2.Controls.Add(area_sc_3);
-            area_sc_1.Size = new Size(1346, 607);
+            area_sc_1.Size = new Size(1420, 757);
             area_sc_1.SplitterDistance = 53;
             area_sc_1.TabIndex = 1;
             // 
@@ -1551,8 +1551,8 @@
             // 
             area_sc_3.Panel2.AutoScroll = true;
             area_sc_3.Panel2.Controls.Add(area_sc_4);
-            area_sc_3.Size = new Size(1346, 607);
-            area_sc_3.SplitterDistance = 281;
+            area_sc_3.Size = new Size(1420, 757);
+            area_sc_3.SplitterDistance = 350;
             area_sc_3.TabIndex = 16;
             // 
             // areas_sc_4
@@ -1568,8 +1568,8 @@
             // areas_sc_4.Panel2
             // 
             areas_sc_4.Panel2.Controls.Add(area_maps_lv);
-            areas_sc_4.Size = new Size(1346, 281);
-            areas_sc_4.SplitterDistance = 591;
+            areas_sc_4.Size = new Size(1420, 350);
+            areas_sc_4.SplitterDistance = 623;
             areas_sc_4.TabIndex = 0;
             // 
             // area_names_lv
@@ -1580,7 +1580,7 @@
             area_names_lv.GridLines = true;
             area_names_lv.Location = new Point(0, 0);
             area_names_lv.Name = "area_names_lv";
-            area_names_lv.Size = new Size(591, 281);
+            area_names_lv.Size = new Size(623, 350);
             area_names_lv.TabIndex = 14;
             area_names_lv.UseCompatibleStateImageBehavior = false;
             area_names_lv.View = View.Details;
@@ -1614,7 +1614,7 @@
             area_maps_lv.GridLines = true;
             area_maps_lv.Location = new Point(0, 0);
             area_maps_lv.Name = "area_maps_lv";
-            area_maps_lv.Size = new Size(751, 281);
+            area_maps_lv.Size = new Size(793, 350);
             area_maps_lv.TabIndex = 15;
             area_maps_lv.UseCompatibleStateImageBehavior = false;
             area_maps_lv.View = View.Details;
@@ -1660,8 +1660,8 @@
             // 
             area_sc_4.Panel2.AutoScroll = true;
             area_sc_4.Panel2.Controls.Add(area_dgv);
-            area_sc_4.Size = new Size(1346, 322);
-            area_sc_4.SplitterDistance = 36;
+            area_sc_4.Size = new Size(1420, 403);
+            area_sc_4.SplitterDistance = 45;
             area_sc_4.TabIndex = 5;
             // 
             // area_map_name_label
@@ -1725,7 +1725,7 @@
             area_dgv.RowHeadersVisible = false;
             area_dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             area_dgv.ShowEditingIcon = false;
-            area_dgv.Size = new Size(1346, 282);
+            area_dgv.Size = new Size(1420, 354);
             area_dgv.TabIndex = 4;
             area_dgv.CellMouseDoubleClick += dgv_CellMouseDoubleClick;
             area_dgv.ColumnHeaderMouseClick += dgv_ColumnHeaderMouseClick;
@@ -1802,7 +1802,7 @@
             item_tp.Location = new Point(4, 44);
             item_tp.Name = "item_tp";
             item_tp.Padding = new Padding(3);
-            item_tp.Size = new Size(1372, 923);
+            item_tp.Size = new Size(1426, 763);
             item_tp.TabIndex = 2;
             item_tp.Text = "Items";
             item_tp.UseVisualStyleBackColor = true;
@@ -1819,7 +1819,7 @@
             items_tlp.RowCount = 2;
             items_tlp.RowStyles.Add(new RowStyle(SizeType.Absolute, 106F));
             items_tlp.RowStyles.Add(new RowStyle());
-            items_tlp.Size = new Size(1366, 917);
+            items_tlp.Size = new Size(1420, 757);
             items_tlp.TabIndex = 4;
             // 
             // item_panel
@@ -1837,7 +1837,7 @@
             item_panel.Dock = DockStyle.Fill;
             item_panel.Location = new Point(3, 3);
             item_panel.Name = "item_panel";
-            item_panel.Size = new Size(1360, 100);
+            item_panel.Size = new Size(1414, 100);
             item_panel.TabIndex = 1;
             // 
             // item_show_not_found_rb
@@ -1952,7 +1952,7 @@
             // item_sc.Panel2
             // 
             item_sc.Panel2.Controls.Add(item_dgv);
-            item_sc.Size = new Size(1360, 805);
+            item_sc.Size = new Size(1414, 645);
             item_sc.SplitterDistance = 148;
             item_sc.TabIndex = 2;
             // 
@@ -1966,7 +1966,7 @@
             all_item_lv.Items.AddRange(new ListViewItem[] { listViewItem1, listViewItem2, listViewItem3, listViewItem4, listViewItem5 });
             all_item_lv.Location = new Point(0, 0);
             all_item_lv.Name = "all_item_lv";
-            all_item_lv.Size = new Size(1360, 148);
+            all_item_lv.Size = new Size(1414, 148);
             all_item_lv.TabIndex = 2;
             all_item_lv.UseCompatibleStateImageBehavior = false;
             all_item_lv.View = View.Details;
@@ -2008,7 +2008,7 @@
             item_dgv.RowHeadersVisible = false;
             item_dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             item_dgv.ShowEditingIcon = false;
-            item_dgv.Size = new Size(1360, 653);
+            item_dgv.Size = new Size(1414, 493);
             item_dgv.TabIndex = 3;
             item_dgv.ColumnHeaderMouseClick += dgv_ColumnHeaderMouseClick;
             item_dgv.MouseClick += dgv_MouseClick;
@@ -2103,26 +2103,186 @@
             weap_tp.Location = new Point(4, 44);
             weap_tp.Name = "weap_tp";
             weap_tp.Padding = new Padding(3);
-            weap_tp.Size = new Size(1372, 923);
+            weap_tp.Size = new Size(1426, 763);
             weap_tp.TabIndex = 1;
             weap_tp.Text = "Weapons";
             weap_tp.UseVisualStyleBackColor = true;
             // 
             // weap_tlp
             // 
-            weap_tlp.AutoScroll = true;
             weap_tlp.ColumnCount = 1;
             weap_tlp.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            weap_tlp.Controls.Add(weap_panel, 0, 0);
             weap_tlp.Controls.Add(weap_sc, 0, 1);
+            weap_tlp.Controls.Add(weap_panel, 0, 0);
             weap_tlp.Dock = DockStyle.Fill;
             weap_tlp.Location = new Point(3, 3);
             weap_tlp.Name = "weap_tlp";
             weap_tlp.RowCount = 2;
             weap_tlp.RowStyles.Add(new RowStyle(SizeType.Absolute, 106F));
             weap_tlp.RowStyles.Add(new RowStyle());
-            weap_tlp.Size = new Size(1366, 917);
+            weap_tlp.Size = new Size(1420, 757);
             weap_tlp.TabIndex = 3;
+            // 
+            // weap_sc
+            // 
+            weap_sc.Dock = DockStyle.Fill;
+            weap_sc.FixedPanel = FixedPanel.Panel1;
+            weap_sc.IsSplitterFixed = true;
+            weap_sc.Location = new Point(3, 109);
+            weap_sc.Name = "weap_sc";
+            weap_sc.Orientation = Orientation.Horizontal;
+            // 
+            // weap_sc.Panel1
+            // 
+            weap_sc.Panel1.Controls.Add(all_weap_lv);
+            // 
+            // weap_sc.Panel2
+            // 
+            weap_sc.Panel2.AutoScroll = true;
+            weap_sc.Panel2.Controls.Add(weap_dgv);
+            weap_sc.Size = new Size(1414, 645);
+            weap_sc.SplitterDistance = 195;
+            weap_sc.TabIndex = 2;
+            // 
+            // all_weap_lv
+            // 
+            all_weap_lv.Columns.AddRange(new ColumnHeader[] { columnHeader5, columnHeader6, columnHeader7, columnHeader8 });
+            all_weap_lv.Dock = DockStyle.Fill;
+            all_weap_lv.FullRowSelect = true;
+            all_weap_lv.GridLines = true;
+            listViewItem7.StateImageIndex = 0;
+            all_weap_lv.Items.AddRange(new ListViewItem[] { listViewItem6, listViewItem7, listViewItem8, listViewItem9, listViewItem10, listViewItem11, listViewItem12 });
+            all_weap_lv.Location = new Point(0, 0);
+            all_weap_lv.Name = "all_weap_lv";
+            all_weap_lv.Size = new Size(1414, 195);
+            all_weap_lv.TabIndex = 2;
+            all_weap_lv.UseCompatibleStateImageBehavior = false;
+            all_weap_lv.View = View.Details;
+            // 
+            // columnHeader5
+            // 
+            columnHeader5.Text = "Type";
+            columnHeader5.Width = 180;
+            // 
+            // columnHeader6
+            // 
+            columnHeader6.Text = "Found";
+            columnHeader6.Width = 90;
+            // 
+            // columnHeader7
+            // 
+            columnHeader7.Text = "Total";
+            columnHeader7.Width = 90;
+            // 
+            // columnHeader8
+            // 
+            columnHeader8.Text = "Percent";
+            columnHeader8.Width = 90;
+            // 
+            // weap_dgv
+            // 
+            weap_dgv.AllowUserToAddRows = false;
+            weap_dgv.AllowUserToDeleteRows = false;
+            weap_dgv.AllowUserToResizeRows = false;
+            weap_dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            weap_dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            weap_dgv.Columns.AddRange(new DataGridViewColumn[] { weap_col_found, weap_col_name, weap_col_type, weap_col_rarity, weap_col_source, weap_col_source_area, weap_col_rate, weap_col_hint, weap_col_options });
+            weap_dgv.Dock = DockStyle.Fill;
+            weap_dgv.EditMode = DataGridViewEditMode.EditProgrammatically;
+            weap_dgv.Location = new Point(0, 0);
+            weap_dgv.MultiSelect = false;
+            weap_dgv.Name = "weap_dgv";
+            weap_dgv.ReadOnly = true;
+            weap_dgv.RowHeadersVisible = false;
+            weap_dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            weap_dgv.ShowEditingIcon = false;
+            weap_dgv.Size = new Size(1414, 446);
+            weap_dgv.TabIndex = 3;
+            weap_dgv.ColumnHeaderMouseClick += dgv_ColumnHeaderMouseClick;
+            weap_dgv.MouseClick += dgv_MouseClick;
+            weap_dgv.MouseUp += dgv_MouseUp;
+            // 
+            // weap_col_found
+            // 
+            weap_col_found.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            weap_col_found.HeaderText = "Found";
+            weap_col_found.Name = "weap_col_found";
+            weap_col_found.ReadOnly = true;
+            weap_col_found.Resizable = DataGridViewTriState.True;
+            weap_col_found.SortMode = DataGridViewColumnSortMode.Programmatic;
+            weap_col_found.Width = 65;
+            // 
+            // weap_col_name
+            // 
+            weap_col_name.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            weap_col_name.HeaderText = "Name";
+            weap_col_name.Name = "weap_col_name";
+            weap_col_name.ReadOnly = true;
+            weap_col_name.SortMode = DataGridViewColumnSortMode.Programmatic;
+            weap_col_name.Width = 70;
+            // 
+            // weap_col_type
+            // 
+            weap_col_type.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            weap_col_type.HeaderText = "Type";
+            weap_col_type.Name = "weap_col_type";
+            weap_col_type.ReadOnly = true;
+            weap_col_type.SortMode = DataGridViewColumnSortMode.Programmatic;
+            weap_col_type.Width = 70;
+            // 
+            // weap_col_rarity
+            // 
+            weap_col_rarity.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            weap_col_rarity.HeaderText = "Rarity";
+            weap_col_rarity.Name = "weap_col_rarity";
+            weap_col_rarity.ReadOnly = true;
+            weap_col_rarity.SortMode = DataGridViewColumnSortMode.Programmatic;
+            weap_col_rarity.Width = 88;
+            // 
+            // weap_col_source
+            // 
+            weap_col_source.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            weap_col_source.HeaderText = "Source";
+            weap_col_source.Name = "weap_col_source";
+            weap_col_source.ReadOnly = true;
+            weap_col_source.SortMode = DataGridViewColumnSortMode.Programmatic;
+            weap_col_source.Width = 88;
+            // 
+            // weap_col_source_area
+            // 
+            weap_col_source_area.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            weap_col_source_area.HeaderText = "Source Area";
+            weap_col_source_area.Name = "weap_col_source_area";
+            weap_col_source_area.ReadOnly = true;
+            weap_col_source_area.SortMode = DataGridViewColumnSortMode.Programmatic;
+            weap_col_source_area.Width = 133;
+            // 
+            // weap_col_rate
+            // 
+            weap_col_rate.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            weap_col_rate.HeaderText = "Drop Rate";
+            weap_col_rate.Name = "weap_col_rate";
+            weap_col_rate.ReadOnly = true;
+            weap_col_rate.SortMode = DataGridViewColumnSortMode.Programmatic;
+            weap_col_rate.Width = 115;
+            // 
+            // weap_col_hint
+            // 
+            weap_col_hint.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            weap_col_hint.HeaderText = "Hint";
+            weap_col_hint.Name = "weap_col_hint";
+            weap_col_hint.ReadOnly = true;
+            weap_col_hint.SortMode = DataGridViewColumnSortMode.Programmatic;
+            weap_col_hint.Visible = false;
+            // 
+            // weap_col_options
+            // 
+            weap_col_options.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            weap_col_options.HeaderText = "Options";
+            weap_col_options.Name = "weap_col_options";
+            weap_col_options.ReadOnly = true;
+            weap_col_options.SortMode = DataGridViewColumnSortMode.Programmatic;
+            weap_col_options.Visible = false;
             // 
             // weap_panel
             // 
@@ -2141,7 +2301,7 @@
             weap_panel.Dock = DockStyle.Fill;
             weap_panel.Location = new Point(3, 3);
             weap_panel.Name = "weap_panel";
-            weap_panel.Size = new Size(1360, 100);
+            weap_panel.Size = new Size(1414, 100);
             weap_panel.TabIndex = 1;
             // 
             // weap_show_not_found_rb
@@ -2259,167 +2419,6 @@
             weap_toggle_totals_button.Text = "Hide Totals";
             weap_toggle_totals_button.UseVisualStyleBackColor = true;
             weap_toggle_totals_button.Click += weap_toggle_totals_button_Click;
-            // 
-            // weap_sc
-            // 
-            weap_sc.Dock = DockStyle.Fill;
-            weap_sc.FixedPanel = FixedPanel.Panel1;
-            weap_sc.IsSplitterFixed = true;
-            weap_sc.Location = new Point(3, 109);
-            weap_sc.Name = "weap_sc";
-            weap_sc.Orientation = Orientation.Horizontal;
-            // 
-            // weap_sc.Panel1
-            // 
-            weap_sc.Panel1.Controls.Add(all_weap_lv);
-            // 
-            // weap_sc.Panel2
-            // 
-            weap_sc.Panel2.AutoScroll = true;
-            weap_sc.Panel2.Controls.Add(weap_dgv);
-            weap_sc.Size = new Size(1360, 805);
-            weap_sc.SplitterDistance = 195;
-            weap_sc.TabIndex = 2;
-            // 
-            // all_weap_lv
-            // 
-            all_weap_lv.Columns.AddRange(new ColumnHeader[] { columnHeader5, columnHeader6, columnHeader7, columnHeader8 });
-            all_weap_lv.Dock = DockStyle.Fill;
-            all_weap_lv.FullRowSelect = true;
-            all_weap_lv.GridLines = true;
-            listViewItem7.StateImageIndex = 0;
-            all_weap_lv.Items.AddRange(new ListViewItem[] { listViewItem6, listViewItem7, listViewItem8, listViewItem9, listViewItem10, listViewItem11, listViewItem12 });
-            all_weap_lv.Location = new Point(0, 0);
-            all_weap_lv.Name = "all_weap_lv";
-            all_weap_lv.Size = new Size(1360, 195);
-            all_weap_lv.TabIndex = 2;
-            all_weap_lv.UseCompatibleStateImageBehavior = false;
-            all_weap_lv.View = View.Details;
-            // 
-            // columnHeader5
-            // 
-            columnHeader5.Text = "Type";
-            columnHeader5.Width = 180;
-            // 
-            // columnHeader6
-            // 
-            columnHeader6.Text = "Found";
-            columnHeader6.Width = 90;
-            // 
-            // columnHeader7
-            // 
-            columnHeader7.Text = "Total";
-            columnHeader7.Width = 90;
-            // 
-            // columnHeader8
-            // 
-            columnHeader8.Text = "Percent";
-            columnHeader8.Width = 90;
-            // 
-            // weap_dgv
-            // 
-            weap_dgv.AllowUserToAddRows = false;
-            weap_dgv.AllowUserToDeleteRows = false;
-            weap_dgv.AllowUserToResizeRows = false;
-            weap_dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            weap_dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            weap_dgv.Columns.AddRange(new DataGridViewColumn[] { weap_col_found, weap_col_name, weap_col_type, weap_col_rarity, weap_col_source, weap_col_source_area, weap_col_rate, weap_col_hint, weap_col_options });
-            weap_dgv.Dock = DockStyle.Fill;
-            weap_dgv.EditMode = DataGridViewEditMode.EditProgrammatically;
-            weap_dgv.Location = new Point(0, 0);
-            weap_dgv.MultiSelect = false;
-            weap_dgv.Name = "weap_dgv";
-            weap_dgv.ReadOnly = true;
-            weap_dgv.RowHeadersVisible = false;
-            weap_dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            weap_dgv.ShowEditingIcon = false;
-            weap_dgv.Size = new Size(1360, 606);
-            weap_dgv.TabIndex = 3;
-            weap_dgv.ColumnHeaderMouseClick += dgv_ColumnHeaderMouseClick;
-            weap_dgv.MouseClick += dgv_MouseClick;
-            weap_dgv.MouseUp += dgv_MouseUp;
-            // 
-            // weap_col_found
-            // 
-            weap_col_found.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            weap_col_found.HeaderText = "Found";
-            weap_col_found.Name = "weap_col_found";
-            weap_col_found.ReadOnly = true;
-            weap_col_found.Resizable = DataGridViewTriState.True;
-            weap_col_found.SortMode = DataGridViewColumnSortMode.Programmatic;
-            weap_col_found.Width = 65;
-            // 
-            // weap_col_name
-            // 
-            weap_col_name.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            weap_col_name.HeaderText = "Name";
-            weap_col_name.Name = "weap_col_name";
-            weap_col_name.ReadOnly = true;
-            weap_col_name.SortMode = DataGridViewColumnSortMode.Programmatic;
-            weap_col_name.Width = 70;
-            // 
-            // weap_col_type
-            // 
-            weap_col_type.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            weap_col_type.HeaderText = "Type";
-            weap_col_type.Name = "weap_col_type";
-            weap_col_type.ReadOnly = true;
-            weap_col_type.SortMode = DataGridViewColumnSortMode.Programmatic;
-            weap_col_type.Width = 70;
-            // 
-            // weap_col_rarity
-            // 
-            weap_col_rarity.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            weap_col_rarity.HeaderText = "Rarity";
-            weap_col_rarity.Name = "weap_col_rarity";
-            weap_col_rarity.ReadOnly = true;
-            weap_col_rarity.SortMode = DataGridViewColumnSortMode.Programmatic;
-            weap_col_rarity.Width = 88;
-            // 
-            // weap_col_source
-            // 
-            weap_col_source.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            weap_col_source.HeaderText = "Source";
-            weap_col_source.Name = "weap_col_source";
-            weap_col_source.ReadOnly = true;
-            weap_col_source.SortMode = DataGridViewColumnSortMode.Programmatic;
-            weap_col_source.Width = 88;
-            // 
-            // weap_col_source_area
-            // 
-            weap_col_source_area.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            weap_col_source_area.HeaderText = "Source Area";
-            weap_col_source_area.Name = "weap_col_source_area";
-            weap_col_source_area.ReadOnly = true;
-            weap_col_source_area.SortMode = DataGridViewColumnSortMode.Programmatic;
-            weap_col_source_area.Width = 133;
-            // 
-            // weap_col_rate
-            // 
-            weap_col_rate.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            weap_col_rate.HeaderText = "Drop Rate";
-            weap_col_rate.Name = "weap_col_rate";
-            weap_col_rate.ReadOnly = true;
-            weap_col_rate.SortMode = DataGridViewColumnSortMode.Programmatic;
-            weap_col_rate.Width = 115;
-            // 
-            // weap_col_hint
-            // 
-            weap_col_hint.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            weap_col_hint.HeaderText = "Hint";
-            weap_col_hint.Name = "weap_col_hint";
-            weap_col_hint.ReadOnly = true;
-            weap_col_hint.SortMode = DataGridViewColumnSortMode.Programmatic;
-            weap_col_hint.Visible = false;
-            // 
-            // weap_col_options
-            // 
-            weap_col_options.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            weap_col_options.HeaderText = "Options";
-            weap_col_options.Name = "weap_col_options";
-            weap_col_options.ReadOnly = true;
-            weap_col_options.SortMode = DataGridViewColumnSortMode.Programmatic;
-            weap_col_options.Visible = false;
             // 
             // seeds_tp
             // 
@@ -2591,6 +2590,7 @@
             // 
             // web_seed_tb
             // 
+            web_seed_tb.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             web_seed_tb.Location = new Point(595, 106);
             web_seed_tb.Name = "web_seed_tb";
             web_seed_tb.Size = new Size(780, 26);
@@ -2832,10 +2832,10 @@
             seed_tc_steam_tp.Controls.Add(label3);
             seed_tc_steam_tp.Controls.Add(label2);
             seed_tc_steam_tp.Controls.Add(bl2_folder_rtb);
-            seed_tc_steam_tp.Location = new Point(4, 24);
+            seed_tc_steam_tp.Location = new Point(4, 28);
             seed_tc_steam_tp.Name = "seed_tc_steam_tp";
             seed_tc_steam_tp.Padding = new Padding(3);
-            seed_tc_steam_tp.Size = new Size(1358, 889);
+            seed_tc_steam_tp.Size = new Size(1412, 725);
             seed_tc_steam_tp.TabIndex = 1;
             seed_tc_steam_tp.Text = "Steam Info";
             // 
@@ -2853,7 +2853,7 @@
             seeds_folder_rtb.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             seeds_folder_rtb.Location = new Point(17, 393);
             seeds_folder_rtb.Name = "seeds_folder_rtb";
-            seeds_folder_rtb.Size = new Size(1323, 46);
+            seeds_folder_rtb.Size = new Size(1377, 233);
             seeds_folder_rtb.TabIndex = 17;
             seeds_folder_rtb.Text = "";
             // 
@@ -2863,7 +2863,7 @@
             steam_library_folders_rtb.Location = new Point(17, 39);
             steam_library_folders_rtb.Name = "steam_library_folders_rtb";
             steam_library_folders_rtb.ScrollBars = RichTextBoxScrollBars.Vertical;
-            steam_library_folders_rtb.Size = new Size(1323, 195);
+            steam_library_folders_rtb.Size = new Size(1377, 195);
             steam_library_folders_rtb.TabIndex = 12;
             steam_library_folders_rtb.Text = "";
             // 
@@ -2872,9 +2872,9 @@
             label3.AutoSize = true;
             label3.Location = new Point(17, 371);
             label3.Name = "label3";
-            label3.Size = new Size(207, 19);
+            label3.Size = new Size(342, 19);
             label3.TabIndex = 16;
-            label3.Text = "BL2 Loot Rando Folder:";
+            label3.Text = "Detected BL2 Loot Rando Seed Folders:";
             // 
             // label2
             // 
@@ -2890,7 +2890,7 @@
             bl2_folder_rtb.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             bl2_folder_rtb.Location = new Point(17, 281);
             bl2_folder_rtb.Name = "bl2_folder_rtb";
-            bl2_folder_rtb.Size = new Size(1323, 46);
+            bl2_folder_rtb.Size = new Size(1377, 46);
             bl2_folder_rtb.TabIndex = 15;
             bl2_folder_rtb.Text = "";
             // 
@@ -3006,13 +3006,13 @@
             ((System.ComponentModel.ISupportInitialize)item_dgv).EndInit();
             weap_tp.ResumeLayout(false);
             weap_tlp.ResumeLayout(false);
-            weap_panel.ResumeLayout(false);
-            weap_panel.PerformLayout();
             weap_sc.Panel1.ResumeLayout(false);
             weap_sc.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)weap_sc).EndInit();
             weap_sc.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)weap_dgv).EndInit();
+            weap_panel.ResumeLayout(false);
+            weap_panel.PerformLayout();
             seeds_tp.ResumeLayout(false);
             seed_tc.ResumeLayout(false);
             seed_tc_seed_tp.ResumeLayout(false);
