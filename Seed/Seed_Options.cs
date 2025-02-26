@@ -37,6 +37,7 @@
             mission_enemy.Add("Evolved Enemies", false);
             mission_enemy.Add("Digistruct Enemies", false);
 
+            misc.Add("Freebie", false);
             misc.Add("Mob Farms", false);
             misc.Add("Raids", false);
             misc.Add("Mission Locations", false);
@@ -76,6 +77,7 @@
             name_mapping.Add("Vendor", "Special Vendors");
             name_mapping.Add("namesellaneous", "namesellaneous");
             name_mapping.Add("Miscellaneous", "Miscellaneous");
+            name_mapping.Add("Freebie", "Freebie");
         }
 
         // -------------------------------------------------------------------------------------------------------------------------------------
