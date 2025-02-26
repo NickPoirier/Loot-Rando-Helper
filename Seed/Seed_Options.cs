@@ -25,7 +25,7 @@
             areas.Add("UVHM Pack", true);
             areas.Add("Digistruct Peak", true);
 
-            mission_enemy.Add("Freebie", true);
+            mission_enemy.Add("Freebies", true);
             mission_enemy.Add("Short Missions", true);
             mission_enemy.Add("Long Missions", true);
             mission_enemy.Add("Very Long Missions", true);
@@ -77,11 +77,11 @@
             name_mapping.Add("Vendor", "Special Vendors");
             name_mapping.Add("namesellaneous", "namesellaneous");
             name_mapping.Add("Miscellaneous", "Miscellaneous");
-            name_mapping.Add("Freebie", "Freebie");
+            name_mapping.Add("Freebie", "Freebies");
         }
 
         // -------------------------------------------------------------------------------------------------------------------------------------
-        public void Set_Option(string line)
+        public bool Set_Option(string line)
         {
             string[] parts = line.Split(':', StringSplitOptions.RemoveEmptyEntries);
 
@@ -95,7 +95,9 @@
                 misc[parts[0]] = parts[1].Trim().ToLower() == "on";
 
             else
-                throw new Exception("Unexpected error reading seed options");
+                return true;  // ERROR
+
+            return false;  // ALL OK
         }
 
         // -------------------------------------------------------------------------------------------------------------------------------------

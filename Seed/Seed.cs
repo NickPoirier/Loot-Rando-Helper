@@ -75,11 +75,17 @@
 
                 // READ SEED OPTIONS
                 int i;
-                for (i = 5; i < 36; i++)
-                    options.Set_Option(lines[i]);
+                for (i = 5; i < lines.Length; i++)
+                {
+                    if (String.IsNullOrEmpty(lines[i]))
+                        break;
 
-                // 37 = Borderlands 2
-                for (; i < lines.Length; i++)
+                    if (options.Set_Option(lines[i]) == true)
+                        error_msg = String.Format("Had error processing the seed's options.\n\nLine from the seed file:\n" + lines[i]);
+                }
+
+                // SHOULD BE AT 'Borderlands 2'
+                for (++i; i < lines.Length; i++)
                 {
                     Seed_Line seed_line = new(lines[i]);
 
