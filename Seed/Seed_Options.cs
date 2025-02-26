@@ -11,40 +11,40 @@
         // -------------------------------------------------------------------------------------------------------------------------------------
         public Seed_Options()
         {
-            areas.Add("Base Game", false);
-            areas.Add("Pirate's Booty", false);
-            areas.Add("Campaign Of Carnage", false);
-            areas.Add("Hammerlock's Hunt", false);
-            areas.Add("Dragon Keep", false);
-            areas.Add("Fight For Sanctuary", false);
-            areas.Add("Bloody Harvest", false);
-            areas.Add("Wattle Gobbler", false);
-            areas.Add("Mercenary Day", false);
-            areas.Add("Wedding Day Massacre", false);
-            areas.Add("Son Of Crawmerax", false);
-            areas.Add("UVHM Pack", false);
-            areas.Add("Digistruct Peak", false);
+            areas.Add("Base Game", true);
+            areas.Add("Pirate's Booty", true);
+            areas.Add("Campaign Of Carnage", true);
+            areas.Add("Hammerlock's Hunt", true);
+            areas.Add("Dragon Keep", true);
+            areas.Add("Fight For Sanctuary", true);
+            areas.Add("Bloody Harvest", true);
+            areas.Add("Wattle Gobbler", true);
+            areas.Add("Mercenary Day", true);
+            areas.Add("Wedding Day Massacre", true);
+            areas.Add("Son Of Crawmerax", true);
+            areas.Add("UVHM Pack", true);
+            areas.Add("Digistruct Peak", true);
 
-            mission_enemy.Add("Short Missions", false);
-            mission_enemy.Add("Long Missions", false);
-            mission_enemy.Add("Very Long Missions", false);
-            mission_enemy.Add("Vehicle Missions", false);
-            mission_enemy.Add("Slaughter Missions", false);
-            mission_enemy.Add("Unique Enemies", false);
-            mission_enemy.Add("Slow Enemies", false);
-            mission_enemy.Add("Rare Enemies", false);
-            mission_enemy.Add("Very Rare Enemies", false);
-            mission_enemy.Add("Evolved Enemies", false);
-            mission_enemy.Add("Digistruct Enemies", false);
+            mission_enemy.Add("Freebie", true);
+            mission_enemy.Add("Short Missions", true);
+            mission_enemy.Add("Long Missions", true);
+            mission_enemy.Add("Very Long Missions", true);
+            mission_enemy.Add("Vehicle Missions", true);
+            mission_enemy.Add("Slaughter Missions", true);
+            mission_enemy.Add("Unique Enemies", true);
+            mission_enemy.Add("Slow Enemies", true);
+            mission_enemy.Add("Rare Enemies", true);
+            mission_enemy.Add("Very Rare Enemies", true);
+            mission_enemy.Add("Evolved Enemies", true);
+            mission_enemy.Add("Digistruct Enemies", true);
 
-            misc.Add("Freebie", false);
-            misc.Add("Mob Farms", false);
-            misc.Add("Raids", false);
-            misc.Add("Mission Locations", false);
-            misc.Add("Special Vendors", false);
-            misc.Add("Miscellaneous", false);
-            misc.Add("Duplicate Items", false);
-            misc.Add("Allow Hints", false);
+            misc.Add("Mob Farms", true);
+            misc.Add("Raids", true);
+            misc.Add("Mission Locations", true);
+            misc.Add("Special Vendors", true);
+            misc.Add("Miscellaneous", true);
+            misc.Add("Duplicate Items", true);
+            misc.Add("Allow Hints", true);
 
 
             name_mapping.Add("BaseGame", "Base Game");
