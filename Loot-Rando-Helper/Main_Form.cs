@@ -3,13 +3,14 @@ using Newtonsoft.Json;
 using System.ComponentModel;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 
 namespace BL2_Test_Loot_Rando
 {
     public partial class Main_Form : Form
     {
-        public const string beta_version = " BETA 8 ";
-        public const string build_date = " (built Feb 25, 2025) ";
+        public const string beta_version = " BETA 8.1 ";
+        public const string build_date = " (built Feb 26, 2025) ";
 
         static readonly HttpClient http_client = new();
 
@@ -32,6 +33,105 @@ namespace BL2_Test_Loot_Rando
         public Found_Type hint_found_type = Found_Type.EITHER;
         public Found_Type area_found_type = Found_Type.EITHER;
 
+
+        // --------------------------------------------------------------------------------------------------------------------------------------------
+        private void test_button_Click(object sender, EventArgs e)
+        {
+            return;
+
+            string path = @"G:\SteamLibrary\steamapps\common\Borderlands 2\sdk_mods\LootRandomizer\Mod\bl2\v7.py";
+            var lines = File.ReadAllLines(path);
+
+            List<Meo> missions = [];
+            List<Meo> enemies = [];
+            List<Meo> other = [];
+
+            List<Meo> different = [];
+            List<Meo> same = [];
+
+            foreach (var area in bl2.areas)
+                foreach (var map in area.maps)
+                    foreach (var meo in map.meos)
+                        switch (meo.meo_type)
+                        {
+                            case MEO_Type.Mission:
+                                missions.Add(meo);
+                                break;
+                            case MEO_Type.Enemy:
+                                enemies.Add(meo);
+                                break;
+                            case MEO_Type.Other:
+                                other.Add(meo);
+                                break;
+                        }
+
+            int i = 0;
+            for (; i < lines.Length; i++)
+                if (lines[i].Trim().Equals("Locations = ("))
+                    break;
+
+            for (++i; i < lines.Length; i++)
+            {
+                if (lines[i].Trim().Equals(")"))
+                    break;
+
+                List<string> tags = lines[i].Trim().Split(new string[] { "SeedEntry(\"", "\", Tag.", "|Tag.", ")," }, StringSplitOptions.RemoveEmptyEntries).ToList();
+                string name = tags[0].Split(new string[] { "Mission: ", "Enemy: ", "Other: " }, StringSplitOptions.RemoveEmptyEntries)[0];
+
+                if (tags[0].StartsWith("Mission"))
+                {
+                    var found = missions.Find(o => o.name == name);
+                    if (found != null)
+                    {
+                        tags.RemoveAt(0);
+                        List<string> options = found.options.Split('|').ToList();
+                        bool areEqual = new HashSet<string>(tags).SetEquals(options);
+                        if (!areEqual)
+                            different.Add(found);
+                        else 
+                            same.Add(found);
+                    }
+                }
+                else if (tags[0].StartsWith("Enemy"))
+                {
+                    var found = enemies.Find(o => o.name == name);
+                    if (found != null)
+                    {
+                        tags.RemoveAt(0);
+                        var options = found.options.Split('|').ToList();
+                        bool areEqual = new HashSet<string>(tags).SetEquals(options);
+                        if (!areEqual)
+                            different.Add(found);
+                        else
+                            same.Add(found);
+                    }
+                }
+                else if (tags[0].StartsWith("Other"))
+                {
+                    var found = other.Find(o => o.name == name);
+                    if (found != null)
+                    {
+                        tags.RemoveAt(0);
+                        var options = found.options.Split('|').ToList();
+                        bool areEqual = new HashSet<string>(tags).SetEquals(options);
+                        if (!areEqual)
+                            different.Add(found);
+                        else
+                            same.Add(found);
+                    }
+                }
+            }
+
+            using (StreamWriter sw = new StreamWriter("output.txt"))
+            {
+                foreach (var meo in different)
+                {
+                    sw.WriteLine("{0} - {1}", meo.type, meo.name);
+                }
+            }
+
+            MessageBox.Show("Done.");
+        }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
         public Main_Form()
@@ -277,7 +377,7 @@ namespace BL2_Test_Loot_Rando
             else
                 Populate_Seeds();
 
-            bl2 = JsonConvert.DeserializeObject<BL2_Data>(File.ReadAllText("bl2_v2.json"));
+            bl2 = JsonConvert.DeserializeObject<BL2_Data>(File.ReadAllText("bl2_v3.json"));
 
             if (bl2 != null)
             {
@@ -560,7 +660,6 @@ namespace BL2_Test_Loot_Rando
                 area_maps_lv.Items[0].Selected = true;
         }
 
-
         // --------------------------------------------------------------------------------------------------------------------------------------------
         public void Add_Map_To_ListView(Map map)
         {
@@ -784,12 +883,23 @@ namespace BL2_Test_Loot_Rando
 
             do
             {
-                seed = new Seed(full_file_path);
+                try
+                {
+                    seed = new Seed(full_file_path);
+                }
+                catch
+                {
+                    MessageBox.Show("Had an error processing the seed.\n\nCannot add it.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
                 if (seed != null && !String.IsNullOrEmpty(seed.error_msg))
                     Thread.Sleep(1000);
 
             } while (retry++ < 5 && (seed != null && String.IsNullOrEmpty(seed.error_msg)));
+
+            if (!String.IsNullOrEmpty(seed.error_msg))
+                MessageBox.Show(seed.error_msg, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             if (seed != null && String.IsNullOrEmpty(seed.error_msg))
             {

@@ -28,19 +28,19 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            ListViewItem listViewItem1 = new ListViewItem(new string[] { "All", "", "", "" }, -1);
-            ListViewItem listViewItem2 = new ListViewItem(new string[] { "Class Mod", "", "", "" }, -1);
-            ListViewItem listViewItem3 = new ListViewItem(new string[] { "Grenade", "", "", "" }, -1);
-            ListViewItem listViewItem4 = new ListViewItem(new string[] { "Relic", "", "", "" }, -1);
-            ListViewItem listViewItem5 = new ListViewItem(new string[] { "Shield", "", "", "" }, -1);
-            ListViewItem listViewItem6 = new ListViewItem(new string[] { "All", "", "", "" }, -1);
-            ListViewItem listViewItem7 = new ListViewItem(new string[] { "Assault Rifle", "", "", "" }, -1);
-            ListViewItem listViewItem8 = new ListViewItem(new string[] { "Pistol", "", "", "" }, -1);
-            ListViewItem listViewItem9 = new ListViewItem(new string[] { "Rocket Launcher", "", "", "" }, -1);
-            ListViewItem listViewItem10 = new ListViewItem(new string[] { "Shotgun", "", "", "" }, -1);
-            ListViewItem listViewItem11 = new ListViewItem(new string[] { "SMG", "", "", "" }, -1);
-            ListViewItem listViewItem12 = new ListViewItem(new string[] { "Sniper", "", "", "" }, -1);
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            ListViewItem listViewItem13 = new ListViewItem(new string[] { "All", "", "", "" }, -1);
+            ListViewItem listViewItem14 = new ListViewItem(new string[] { "Class Mod", "", "", "" }, -1);
+            ListViewItem listViewItem15 = new ListViewItem(new string[] { "Grenade", "", "", "" }, -1);
+            ListViewItem listViewItem16 = new ListViewItem(new string[] { "Relic", "", "", "" }, -1);
+            ListViewItem listViewItem17 = new ListViewItem(new string[] { "Shield", "", "", "" }, -1);
+            ListViewItem listViewItem18 = new ListViewItem(new string[] { "All", "", "", "" }, -1);
+            ListViewItem listViewItem19 = new ListViewItem(new string[] { "Assault Rifle", "", "", "" }, -1);
+            ListViewItem listViewItem20 = new ListViewItem(new string[] { "Pistol", "", "", "" }, -1);
+            ListViewItem listViewItem21 = new ListViewItem(new string[] { "Rocket Launcher", "", "", "" }, -1);
+            ListViewItem listViewItem22 = new ListViewItem(new string[] { "Shotgun", "", "", "" }, -1);
+            ListViewItem listViewItem23 = new ListViewItem(new string[] { "SMG", "", "", "" }, -1);
+            ListViewItem listViewItem24 = new ListViewItem(new string[] { "Sniper", "", "", "" }, -1);
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Main_Form));
             seed_file_dlg = new OpenFileDialog();
             testing_tp = new TabPage();
@@ -266,6 +266,7 @@
             label2 = new Label();
             bl2_folder_rtb = new RichTextBox();
             tc = new TabControl();
+            test_button = new Button();
             testing_tp.SuspendLayout();
             six_life_tlp.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
@@ -968,14 +969,14 @@
             loot_search_dgv.AllowUserToDeleteRows = false;
             loot_search_dgv.AllowUserToResizeRows = false;
             loot_search_dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            dataGridViewCellStyle1.Font = new Font("Consolas", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
-            loot_search_dgv.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Control;
+            dataGridViewCellStyle2.Font = new Font("Consolas", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            loot_search_dgv.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             loot_search_dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             loot_search_dgv.Columns.AddRange(new DataGridViewColumn[] { loot_search_found_col, loot_search_name_col, loot_search_type_col, loot_search_rarity_col, loot_search_source_col, loot_search_source_area_col, loot_search_rate_col, loot_search_hint_col, loot_search_options_col });
             loot_search_dgv.Dock = DockStyle.Fill;
@@ -1962,8 +1963,8 @@
             all_item_lv.Dock = DockStyle.Fill;
             all_item_lv.FullRowSelect = true;
             all_item_lv.GridLines = true;
-            listViewItem3.StateImageIndex = 0;
-            all_item_lv.Items.AddRange(new ListViewItem[] { listViewItem1, listViewItem2, listViewItem3, listViewItem4, listViewItem5 });
+            listViewItem15.StateImageIndex = 0;
+            all_item_lv.Items.AddRange(new ListViewItem[] { listViewItem13, listViewItem14, listViewItem15, listViewItem16, listViewItem17 });
             all_item_lv.Location = new Point(0, 0);
             all_item_lv.Name = "all_item_lv";
             all_item_lv.Size = new Size(1414, 148);
@@ -2150,8 +2151,8 @@
             all_weap_lv.Dock = DockStyle.Fill;
             all_weap_lv.FullRowSelect = true;
             all_weap_lv.GridLines = true;
-            listViewItem7.StateImageIndex = 0;
-            all_weap_lv.Items.AddRange(new ListViewItem[] { listViewItem6, listViewItem7, listViewItem8, listViewItem9, listViewItem10, listViewItem11, listViewItem12 });
+            listViewItem19.StateImageIndex = 0;
+            all_weap_lv.Items.AddRange(new ListViewItem[] { listViewItem18, listViewItem19, listViewItem20, listViewItem21, listViewItem22, listViewItem23, listViewItem24 });
             all_weap_lv.Location = new Point(0, 0);
             all_weap_lv.Name = "all_weap_lv";
             all_weap_lv.Size = new Size(1414, 195);
@@ -2826,6 +2827,7 @@
             // seed_tc_steam_tp
             // 
             seed_tc_steam_tp.BackColor = Color.LightGray;
+            seed_tc_steam_tp.Controls.Add(test_button);
             seed_tc_steam_tp.Controls.Add(label1);
             seed_tc_steam_tp.Controls.Add(seeds_folder_rtb);
             seed_tc_steam_tp.Controls.Add(steam_library_folders_rtb);
@@ -2913,6 +2915,16 @@
             tc.SelectedIndex = 0;
             tc.Size = new Size(1434, 811);
             tc.TabIndex = 0;
+            // 
+            // test_button
+            // 
+            test_button.Location = new Point(17, 648);
+            test_button.Name = "test_button";
+            test_button.Size = new Size(189, 43);
+            test_button.TabIndex = 18;
+            test_button.Text = "Test Button";
+            test_button.UseVisualStyleBackColor = true;
+            test_button.Click += test_button_Click;
             // 
             // Main_Form
             // 
@@ -3255,5 +3267,6 @@
         private Label label2;
         private RichTextBox bl2_folder_rtb;
         private TabControl tc;
+        private Button test_button;
     }
 }

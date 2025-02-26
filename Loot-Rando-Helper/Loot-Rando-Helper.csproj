@@ -44,9 +44,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="BL2_Data">
-      <HintPath>..\..\BL2_Data\BL2_Data\bin\Release\net8.0\BL2_Data.dll</HintPath>
-    </Reference>
+    <ProjectReference Include="..\..\BL2_Data\BL2_Data\BL2_Data.csproj" />
   </ItemGroup>
 
   <ItemGroup>
