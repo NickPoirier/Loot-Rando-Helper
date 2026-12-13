@@ -44,7 +44,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\BL2_Data\BL2_Data\BL2_Data.csproj" />
+    <ProjectReference Include="..\BL2_Data\BL2_Data.csproj" />
   </ItemGroup>
 
   <ItemGroup>

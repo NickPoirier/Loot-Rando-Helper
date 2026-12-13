@@ -5,7 +5,7 @@ VisualStudioVersion = 17.12.35527.113
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Loot-Rando-Helper", "Loot-Rando-Helper\Loot-Rando-Helper.csproj", "{208AE86C-F91D-42B1-B9E5-972EB9BDF427}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BL2_Data", "..\BL2_Data\BL2_Data\BL2_Data.csproj", "{4DF89F2D-D68D-48A6-9DE2-9871FF34DC6A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BL2_Data", "BL2_Data\BL2_Data.csproj", "{4DF89F2D-D68D-48A6-9DE2-9871FF34DC6A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
