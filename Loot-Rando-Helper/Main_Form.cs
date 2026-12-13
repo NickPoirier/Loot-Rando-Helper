@@ -3,14 +3,14 @@ using Newtonsoft.Json;
 using System.ComponentModel;
 using System.Reflection;
 using System.Text.RegularExpressions;
-using System.Xml.Linq;
 
 namespace BL2_Test_Loot_Rando
 {
     public partial class Main_Form : Form
     {
-        public const string beta_version = " BETA 8.1 ";
-        public const string build_date = " (built Feb 26, 2025) ";
+        public const string beta_version = " BETA 8.3 ";
+        public const string build_date = " (built Dec 13, 2026) ";
+        public const string bl2_data_filename = "bl2_v4.json";
 
         static readonly HttpClient http_client = new();
 
@@ -21,7 +21,6 @@ namespace BL2_Test_Loot_Rando
         public BL2_Data? bl2 = null;
         public List<string>? bl2_steam_folders;
         public string bl2_root_folder = String.Empty;
-        //public string bl2_seeds_folder = String.Empty;
         public string bl2_selected_seed_full_path = String.Empty;
 
         public Char_Class currently_selected_char_class = Char_Class.NOT_SET;
@@ -33,105 +32,10 @@ namespace BL2_Test_Loot_Rando
         public Found_Type hint_found_type = Found_Type.EITHER;
         public Found_Type area_found_type = Found_Type.EITHER;
 
+        public readonly string vh_pref_filename = "vh_pref.txt";
+        public readonly string last_seed_used_filename = "last_seed_used.txt";
 
-        // --------------------------------------------------------------------------------------------------------------------------------------------
-        private void test_button_Click(object sender, EventArgs e)
-        {
-            return;
 
-            string path = @"G:\SteamLibrary\steamapps\common\Borderlands 2\sdk_mods\LootRandomizer\Mod\bl2\v7.py";
-            var lines = File.ReadAllLines(path);
-
-            List<Meo> missions = [];
-            List<Meo> enemies = [];
-            List<Meo> other = [];
-
-            List<Meo> different = [];
-            List<Meo> same = [];
-
-            foreach (var area in bl2.areas)
-                foreach (var map in area.maps)
-                    foreach (var meo in map.meos)
-                        switch (meo.meo_type)
-                        {
-                            case MEO_Type.Mission:
-                                missions.Add(meo);
-                                break;
-                            case MEO_Type.Enemy:
-                                enemies.Add(meo);
-                                break;
-                            case MEO_Type.Other:
-                                other.Add(meo);
-                                break;
-                        }
-
-            int i = 0;
-            for (; i < lines.Length; i++)
-                if (lines[i].Trim().Equals("Locations = ("))
-                    break;
-
-            for (++i; i < lines.Length; i++)
-            {
-                if (lines[i].Trim().Equals(")"))
-                    break;
-
-                List<string> tags = lines[i].Trim().Split(new string[] { "SeedEntry(\"", "\", Tag.", "|Tag.", ")," }, StringSplitOptions.RemoveEmptyEntries).ToList();
-                string name = tags[0].Split(new string[] { "Mission: ", "Enemy: ", "Other: " }, StringSplitOptions.RemoveEmptyEntries)[0];
-
-                if (tags[0].StartsWith("Mission"))
-                {
-                    var found = missions.Find(o => o.name == name);
-                    if (found != null)
-                    {
-                        tags.RemoveAt(0);
-                        List<string> options = found.options.Split('|').ToList();
-                        bool areEqual = new HashSet<string>(tags).SetEquals(options);
-                        if (!areEqual)
-                            different.Add(found);
-                        else 
-                            same.Add(found);
-                    }
-                }
-                else if (tags[0].StartsWith("Enemy"))
-                {
-                    var found = enemies.Find(o => o.name == name);
-                    if (found != null)
-                    {
-                        tags.RemoveAt(0);
-                        var options = found.options.Split('|').ToList();
-                        bool areEqual = new HashSet<string>(tags).SetEquals(options);
-                        if (!areEqual)
-                            different.Add(found);
-                        else
-                            same.Add(found);
-                    }
-                }
-                else if (tags[0].StartsWith("Other"))
-                {
-                    var found = other.Find(o => o.name == name);
-                    if (found != null)
-                    {
-                        tags.RemoveAt(0);
-                        var options = found.options.Split('|').ToList();
-                        bool areEqual = new HashSet<string>(tags).SetEquals(options);
-                        if (!areEqual)
-                            different.Add(found);
-                        else
-                            same.Add(found);
-                    }
-                }
-            }
-
-            using (StreamWriter sw = new StreamWriter("output.txt"))
-            {
-                foreach (var meo in different)
-                {
-                    sw.WriteLine("{0} - {1}", meo.type, meo.name);
-                }
-            }
-
-            MessageBox.Show("Done.");
-        }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
         public Main_Form()
@@ -154,6 +58,11 @@ namespace BL2_Test_Loot_Rando
             typeof(Control).InvokeMember("DoubleBuffered", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.SetProperty, null, seed_tlp, [true]);
             typeof(Control).InvokeMember("DoubleBuffered", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.SetProperty, null, six_life_tlp, [true]);
 
+            // DataGridView does not recalculate its horizontal scrollbar when rows/columns are auto-sized while it is
+            // hidden (e.g. on a non-selected tab). Force a scrollbar refresh whenever a grid becomes visible.
+            foreach (DataGridView dgv in new[] { seed_dgv, weap_dgv, item_dgv, area_dgv, hint_dgv, hint_dgv_2, meo_search_dgv, loot_search_dgv, dupe_dgv })
+                dgv.VisibleChanged += dgv_Refresh_ScrollBars;
+
 
             seed_dgv.Tag = new Sorting_Data() { dgv = seed_dgv, col_name = "seed_col_filename", col_sorting_list = [] };
             weap_dgv.Tag = new Sorting_Data() { dgv = weap_dgv, col_name = "weap_col_name", col_sorting_list = [] };
@@ -165,13 +74,13 @@ namespace BL2_Test_Loot_Rando
             meo_search_dgv.Tag = new Sorting_Data() { dgv = meo_search_dgv, col_name = "meo_search_name_col", col_sorting_list = [] };
             dupe_dgv.Tag = new Sorting_Data() { dgv = dupe_dgv, col_name = "dupe_col_name", col_sorting_list = [] };
 
-            vh_zero_button.Tag = (int)Char_Class.ZERO;
-            vh_maya_button.Tag = (int)Char_Class.MAYA;
-            vh_krieg_button.Tag = (int)Char_Class.KRIEG;
-            vh_sal_button.Tag = (int)Char_Class.SAL;
-            vh_gaige_button.Tag = (int)Char_Class.GAIGE;
-            vh_axton_button.Tag = (int)Char_Class.AXTON;
-            vh_all_button.Tag = (int)Char_Class.NOT_SET;
+            vh_zero_button.Tag = Char_Class.ZERO;
+            vh_maya_button.Tag = Char_Class.MAYA;
+            vh_krieg_button.Tag = Char_Class.KRIEG;
+            vh_sal_button.Tag = Char_Class.SAL;
+            vh_gaige_button.Tag = Char_Class.GAIGE;
+            vh_axton_button.Tag = Char_Class.AXTON;
+            vh_all_button.Tag = Char_Class.NOT_SET;
             vh_all_button.BackColor = selected_highlite_color;
 
             weap_ar_button.Tag = Loot_Type.AR;
@@ -220,14 +129,50 @@ namespace BL2_Test_Loot_Rando
 
             seed_file_dlg.InitialDirectory = AssemblyDirectory;
 
-            hint_comboBox.Items.AddRange(Seed_Line.hints.ToArray());
+            hint_comboBox.Items.AddRange([.. Seed_Line.hints]);
 
             for (int x = 1; x < 4; x++)
                 for (int y = 1; y < 7; y++)
-                {
-                    Label label = six_life_tlp.GetControlFromPosition(x, y) as Label;
-                    label.Text = String.Format("{0}, {1}", x, y);
-                }
+                    if (six_life_tlp.GetControlFromPosition(x, y) is Label label)
+                        label.Text = String.Format("{0}, {1}", x, y);
+        }
+
+        // --------------------------------------------------------------------------------------------------------------------------------------------
+        private void Main_Form_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            try
+            {
+                File.WriteAllText(vh_pref_filename, (BL2_Data.char_class).ToString());
+
+                if (bl2 != null && bl2.seed != null)
+                    File.WriteAllText(last_seed_used_filename, bl2.seed.file_name);
+            }
+            catch { }
+        }
+
+        // --------------------------------------------------------------------------------------------------------------------------------------------
+        private void dgv_Refresh_ScrollBars(object? sender, EventArgs e)
+        {
+            if (sender is not DataGridView dgv || !dgv.Visible)
+                return;
+
+            ScrollBars original = dgv.ScrollBars;
+            dgv.ScrollBars = ScrollBars.None;
+            dgv.ScrollBars = original;
+        }
+
+        // --------------------------------------------------------------------------------------------------------------------------------------------
+        private void weap_dgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // Ignore header clicks (RowIndex -1) and clicks outside the Fav column.
+            // Use the column's Index rather than 0 so this still works if columns are reordered.
+            if (e.RowIndex < 0 || e.ColumnIndex != weap_col_fav.Index)
+                return;
+
+            // The grid/column are ReadOnly, so the checkbox won't toggle itself; set the value directly.
+            DataGridViewCell cell = weap_dgv.Rows[e.RowIndex].Cells[e.ColumnIndex];
+            bool is_checked = cell.Value is bool b && b;
+            cell.Value = !is_checked;
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
@@ -377,7 +322,7 @@ namespace BL2_Test_Loot_Rando
             else
                 Populate_Seeds();
 
-            bl2 = JsonConvert.DeserializeObject<BL2_Data>(File.ReadAllText("bl2_v3.json"));
+            bl2 = JsonConvert.DeserializeObject<BL2_Data>(File.ReadAllText(bl2_data_filename));
 
             if (bl2 != null)
             {
@@ -385,13 +330,61 @@ namespace BL2_Test_Loot_Rando
                 Meo.bl2 = bl2;
                 Map.bl2 = bl2;
 
-                BL2_Data.char_class = currently_selected_char_class;
-                bl2.Update_Lists_and_Totals();
-
-                Show_All_Data();
+                Change_Selected_VH(Read_VH_Pref());
             }
             else
                 MessageBox.Show("Error - BL2 is NULL");
+
+            Load_Seed(Get_Seed_From_List(Read_Filename_of_Last_Seed_Used()));
+        }
+
+        // --------------------------------------------------------------------------------------------------------------------------------------------
+        public Seed? Get_Seed_From_List(string? filename)
+        {
+            if (!String.IsNullOrEmpty(filename))
+            {
+                filename = filename.Trim();
+
+                foreach (DataGridViewRow row in seed_dgv.Rows)
+                {
+                    if (row.IsNewRow || row.Tag is not Seed seed)
+                        continue;
+
+                    // match on the Seed stored in the row's Tag rather than a cell, so column order doesn't matter
+                    if (String.Equals(seed.file_name, filename, StringComparison.OrdinalIgnoreCase))
+                        return seed;
+                }
+            }
+
+            return null;
+        }
+
+        // --------------------------------------------------------------------------------------------------------------------------------------------
+        public Char_Class Read_VH_Pref()
+        {
+            try
+            {
+                var str_data = File.ReadAllText(vh_pref_filename);
+
+                if (Enum.TryParse<Char_Class>(str_data, ignoreCase: true, out Char_Class result))
+                    return result;
+            }
+            catch { }
+
+            return Char_Class.NOT_SET;
+        }
+
+        // --------------------------------------------------------------------------------------------------------------------------------------------
+        public string? Read_Filename_of_Last_Seed_Used()
+        {
+            try
+            {
+                var str_data = File.ReadAllText(last_seed_used_filename);
+                return str_data;
+            }
+            catch { }
+
+            return null;
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
@@ -462,53 +455,85 @@ namespace BL2_Test_Loot_Rando
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
+        public void Change_Selected_VH(Char_Class new_vh_to_use)
+        {
+            if (BL2_Data.char_class == new_vh_to_use)
+                return;
+
+            BL2_Data.char_class = new_vh_to_use;
+
+            foreach (Button b in vh_flow_layout_panel.Controls)
+                if (b.Tag is Char_Class vh)
+                    b.BackColor = vh == new_vh_to_use ? selected_highlite_color : SystemColors.Control;
+
+            weap_dgv.Rows.Clear();
+            item_dgv.Rows.Clear();
+            area_dgv.Rows.Clear();
+            area_maps_lv.Items.Clear();
+            area_names_lv.SelectedItems.Clear();
+            hint_dgv.Rows.Clear();
+            hint_dgv_2.ClearSelection();
+
+            bl2?.Update_Lists_and_Totals();
+
+            Show_All_Data();
+        }
+
+        // --------------------------------------------------------------------------------------------------------------------------------------------
         private void vh_button_Click(object sender, EventArgs e)
         {
-            Button clicked_button = sender as Button;
+            if (sender is Button clicked_button && clicked_button.Tag is Char_Class vh)
+                Change_Selected_VH(vh);
+        }
 
-            if (clicked_button != null)
+        // --------------------------------------------------------------------------------------------------------------------------------------------
+        public void Load_Seed(Seed? seed)
+        {
+            if (bl2 != null && seed != null)
             {
-                if (clicked_button.BackColor == selected_highlite_color)
-                    return;
-
-                BL2_Data.char_class = (Char_Class)((int)clicked_button.Tag);
-
-                foreach (Button b in vh_flow_layout_panel.Controls)
-                    b.BackColor = b == clicked_button ? selected_highlite_color : SystemColors.Control;
-
-                weap_dgv.Rows.Clear();
-                item_dgv.Rows.Clear();
-                area_dgv.Rows.Clear();
-                area_maps_lv.Items.Clear();
-                area_names_lv.SelectedItems.Clear();
-                hint_dgv.Rows.Clear();
-                hint_dgv_2.ClearSelection();
-
+                bl2.Load_Seed(seed);
+                Text = String.Format("Loot Rando Helper{0}{1}  Seed: {2}", beta_version, build_date, Path.GetFileNameWithoutExtension(seed.file_name));
                 Show_All_Data();
+
+                if (seed.total_hints == 0 && tc.TabPages.Contains(hint_tp))
+                    tc.TabPages.Remove(hint_tp);
+                else if (seed.total_hints > 0 && !tc.TabPages.Contains(hint_tp))
+                    tc.TabPages.Insert(4, hint_tp);
+
+                if (seed.fi != null)
+                    selected_seed_rtb.Text = seed.fi.FullName;
+
+                // UPDATE seed_dgv
+                // check the "loaded" box for the loaded seed (uncheck all others) and select it in the list if it exists
+                DataGridViewRow? loaded_row = null;
+
+                foreach (DataGridViewRow row in seed_dgv.Rows)
+                {
+                    if (row.IsNewRow || row.Tag is not Seed row_seed)
+                        continue;
+
+                    bool is_loaded = loaded_row == null && (ReferenceEquals(row_seed, seed) || String.Equals(row_seed.file_name, seed.file_name, StringComparison.OrdinalIgnoreCase));
+                    row.Cells[seed_col_loaded.Index].Value = is_loaded;
+
+                    if (is_loaded)
+                        loaded_row = row;
+                }
+
+                // already selected (e.g. loaded via the Load button) - nothing to do
+                if (loaded_row != null && (!loaded_row.Selected || seed_dgv.CurrentCell?.RowIndex != loaded_row.Index))
+                {
+                    seed_dgv.ClearSelection();
+                    seed_dgv.CurrentCell = loaded_row.Cells[0];   // also scrolls the row into view
+                    loaded_row.Selected = true;
+                }
             }
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
         private void seed_load_button_Click(object sender, EventArgs e)
         {
-            if (seed_dgv.SelectedRows.Count > 0)
-            {
-                Seed seed = (Seed)(seed_dgv.SelectedRows[0].Tag);
-                if (seed != null && bl2 != null)
-                {
-                    bl2.Load_Seed(seed);
-                    Text = String.Format("Loot Rando Helper{0}{1}  Seed: {2}", beta_version, build_date, seed.file_name);
-                    Show_All_Data();
-
-                    if (seed.total_hints == 0 && tc.TabPages.Contains(hint_tp))
-                        tc.TabPages.Remove(hint_tp);
-                    else if (seed.total_hints > 0 && !tc.TabPages.Contains(hint_tp))
-                        tc.TabPages.Insert(4, hint_tp);
-
-
-                    selected_seed_rtb.Text = seed.fi.FullName;
-                }
-            }
+            if (seed_dgv.SelectedRows.Count > 0 && seed_dgv.SelectedRows[0].Tag is Seed seed)
+                Load_Seed(seed);
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
@@ -544,15 +569,16 @@ namespace BL2_Test_Loot_Rando
         // --------------------------------------------------------------------------------------------------------------------------------------------
         public void Show_All_Data()
         {
-            if (bl2 == null) return;
+            if (bl2 != null)
+            {
+                Show_Selected_Weapon_Type();
+                Show_Selected_Item_Type();
+                Show_Areas();
+                Show_Hints();
+                Show_Dupes_Or_Nothings();
 
-            Show_Selected_Weapon_Type();
-            Show_Selected_Item_Type();
-            Show_Areas();
-            Show_Hints();
-            Show_Dupes_Or_Nothings();
-
-            Update_Loot_Totals();
+                Update_Loot_Totals();
+            }
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
@@ -879,7 +905,7 @@ namespace BL2_Test_Loot_Rando
         public void Add_Seed_To_DGV(string full_file_path, bool select_this_seed = false)
         {
             int retry = 0;
-            Seed? seed = null;
+            Seed? seed;
 
             do
             {
@@ -898,7 +924,7 @@ namespace BL2_Test_Loot_Rando
 
             } while (retry++ < 5 && (seed != null && String.IsNullOrEmpty(seed.error_msg)));
 
-            if (!String.IsNullOrEmpty(seed.error_msg))
+            if (!String.IsNullOrEmpty(seed!.error_msg))
                 MessageBox.Show(seed.error_msg, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             if (seed != null && String.IsNullOrEmpty(seed.error_msg))
@@ -922,24 +948,19 @@ namespace BL2_Test_Loot_Rando
         // --------------------------------------------------------------------------------------------------------------------------------------------
         private void seed_dgv_SelectionChanged(object sender, EventArgs e)
         {
-            if (seed_dgv.SelectedRows.Count > 0)
+            if (seed_dgv.SelectedRows.Count > 0 && seed_dgv.SelectedRows[0].Tag is Seed seed && seed != null)
             {
-                Seed seed = (Seed)(seed_dgv.SelectedRows[0].Tag);
+                seed_rtb_1.Text = Environment.NewLine;
+                foreach (var option in seed.options.areas)
+                    Add_Options_Text(seed_rtb_1, String.Format("  {1,3} - {0}{2}", option.Key, option.Value ? "ON" : "OFF", Environment.NewLine), option.Value);
 
-                if (seed != null)
-                {
-                    seed_rtb_1.Text = Environment.NewLine;
-                    foreach (var option in seed.options.areas)
-                        Add_Options_Text(seed_rtb_1, String.Format("  {1,3} - {0}{2}", option.Key, option.Value ? "ON" : "OFF", Environment.NewLine), option.Value);
+                seed_rtb_2.Text = Environment.NewLine;
+                foreach (var option in seed.options.mission_enemy)
+                    Add_Options_Text(seed_rtb_2, String.Format("  {1,3} - {0}{2}", option.Key, option.Value ? "ON" : "OFF", Environment.NewLine), option.Value);
 
-                    seed_rtb_2.Text = Environment.NewLine;
-                    foreach (var option in seed.options.mission_enemy)
-                        Add_Options_Text(seed_rtb_2, String.Format("  {1,3} - {0}{2}", option.Key, option.Value ? "ON" : "OFF", Environment.NewLine), option.Value);
-
-                    seed_rtb_3.Text = Environment.NewLine;
-                    foreach (var option in seed.options.misc)
-                        Add_Options_Text(seed_rtb_3, String.Format("  {1,3} - {0}{2}", option.Key, option.Value ? "ON" : "OFF", Environment.NewLine), option.Value);
-                }
+                seed_rtb_3.Text = Environment.NewLine;
+                foreach (var option in seed.options.misc)
+                    Add_Options_Text(seed_rtb_3, String.Format("  {1,3} - {0}{2}", option.Key, option.Value ? "ON" : "OFF", Environment.NewLine), option.Value);
             }
         }
 
@@ -949,6 +970,7 @@ namespace BL2_Test_Loot_Rando
             rtb.SelectionStart = rtb.TextLength;
             rtb.SelectionLength = 0;
             rtb.SelectionColor = enabled ? Color.DarkGreen : Color.Red;
+            //rtb.SelectionColor = enabled ? Color.LightGreen : Color.LightSalmon;
             rtb.AppendText(text);
             rtb.SelectionColor = rtb.ForeColor;
         }
@@ -1022,51 +1044,49 @@ namespace BL2_Test_Loot_Rando
         // --------------------------------------------------------------------------------------------------------------------------------------------
         private void hint_dgv_2_SelectionChanged(object sender, EventArgs e)
         {
-            string type = hint_dgv_2.Rows[hint_dgv_2.CurrentRow.Index].Cells[0].Value.ToString();
+            string? type = hint_dgv_2.Rows[hint_dgv_2.CurrentRow.Index].Cells[0].Value.ToString();
             hint_comboBox.SelectedIndex = hint_comboBox.FindString(type);
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
         private void Found_RadioButton_CheckedChanged(object sender, EventArgs e)
         {
-            RadioButton rb = sender as RadioButton;
-
-            if (rb.Name.Contains("hint"))
+            if (sender is RadioButton rb)
             {
-                hint_found_type = (Found_Type)rb.Tag;
-                Update_Hint_DGV();
-            }
-            else if (rb.Name.Contains("item"))
-            {
-                item_found_type = (Found_Type)rb.Tag;
-                Show_Selected_Item_Type();
-            }
-            else if (rb.Name.Contains("weap"))
-            {
-                weap_found_type = (Found_Type)rb.Tag;
-                Show_Selected_Weapon_Type();
-            }
-            else if (rb.Name.Contains("area"))
-            {
-                area_found_type = (Found_Type)rb.Tag;
-                Show_MEO_For_Selected_Map();
+                if (rb.Name.Contains("hint"))
+                {
+                    hint_found_type = (Found_Type)rb.Tag;
+                    Update_Hint_DGV();
+                }
+                else if (rb.Name.Contains("item"))
+                {
+                    item_found_type = (Found_Type)rb.Tag;
+                    Show_Selected_Item_Type();
+                }
+                else if (rb.Name.Contains("weap"))
+                {
+                    weap_found_type = (Found_Type)rb.Tag;
+                    Show_Selected_Weapon_Type();
+                }
+                else if (rb.Name.Contains("area"))
+                {
+                    area_found_type = (Found_Type)rb.Tag;
+                    Show_MEO_For_Selected_Map();
+                }
             }
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
         private void dgv_CellMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs e)
         {
-            if (e.Clicks == 2)
+            if (e.Clicks == 2 && sender is DataGridView dgv)
             {
-                DataGridView dgv = sender as DataGridView;
-                DataGridViewCell cell = dgv.SelectedCells[0];
+                string? full_hint_txt = dgv.CurrentRow.Cells[e.ColumnIndex].Value as String;
 
-                string full_hint_txt = dgv.CurrentRow.Cells[e.ColumnIndex].Value as String;
-
-                if (full_hint_txt.StartsWith("Hint: "))
+                if (full_hint_txt!.StartsWith("Hint: "))
                 {
                     string hint = full_hint_txt.Split("Hint: ", StringSplitOptions.RemoveEmptyEntries)[0];
-                    string name = dgv.CurrentRow.Cells[e.ColumnIndex - 1].Value as String;
+                    string? name = dgv.CurrentRow.Cells[e.ColumnIndex - 1].Value as String;
 
                     foreach (DataGridViewRow row in hint_dgv_2.Rows)
                         if (String.Compare(row.Cells[1].Value.ToString(), name, true) == 0)
