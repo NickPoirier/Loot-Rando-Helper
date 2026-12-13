@@ -33,6 +33,7 @@
             if (String.IsNullOrEmpty(error_msg) && fi != null) 
                 return
                 [
+                    false,
                     " " + file_name,
                     " " + fi!.LastWriteTime.ToString("g"),
                     " " + total_locations,
@@ -47,6 +48,7 @@
         // -------------------------------------------------------------------------------------------------------------------------------------
         public Seed(string full_path)
         {
+            string amulet_string = "Other: Butt Stallion with Mysterious Amulet";
             Seed_Area? area = null;
             string[] lines;
 
@@ -65,6 +67,20 @@
 
             if (lines.Length > 3)
             {
+                // FIX DUPLICATE "Other: Butt Stallion with Mysterious Amulet" ISSUE
+                //  - check for both occurrences of the line
+                //  - swap the lines to fix the incorrect DLCs
+                //  - remove the Tine DLC line as it should never have existed
+                //  - create a new string array that has everything corrected
+                int tina_DLC_index = Array.FindIndex(lines, x => x.StartsWith(amulet_string));
+                int ffs_DLC_index = (tina_DLC_index != -1) ? Array.FindIndex(lines, tina_DLC_index + 1, x => x.StartsWith(amulet_string)) : -1;
+                if (tina_DLC_index != -1 && ffs_DLC_index != -1)
+                {
+                    lines[ffs_DLC_index] = lines[tina_DLC_index];
+                    lines = lines.Where((_, index) => index != tina_DLC_index).ToArray();
+                }
+
+
                 string[] parts = lines[2].Split([": "], StringSplitOptions.RemoveEmptyEntries);
                 total_locations = int.Parse(parts[1]);
 

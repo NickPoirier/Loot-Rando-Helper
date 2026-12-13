@@ -67,42 +67,33 @@
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
-        public void Update_MEO_Totals(bool reset = false)
+        public void Update_MEO_Totals()
         {
-            total_missions = reset ? 0 : Total_By_Type(MEO_Type.Mission);
-            total_enemies  = reset ? 0 : Total_By_Type(MEO_Type.Enemy);
-            total_other    = reset ? 0 : Total_By_Type(MEO_Type.Other);
+            total_missions = Total_By_Type(MEO_Type.Mission);
+            total_enemies  = Total_By_Type(MEO_Type.Enemy);
+            total_other    = Total_By_Type(MEO_Type.Other);
 
-            for (int x = 0; x < 3; x++)
-                for (int y = 0; y < 3; y++)
-                {
-                    MEO_Type mt = (MEO_Type)x;
-                    Found_Type ft = (Found_Type)y;
+            // ALWAYS START FROM ZERO SO REPEATED CALLS NEVER DOUBLE COUNT
+            foreach (var key in meo_totals.Keys.ToList())
+                meo_totals[key] = 0;
 
-                    if (reset)
-                        meo_totals[(mt, ft)] = 0;
-                    else
-                        switch (ft)
-                        {
-                            case Found_Type.FOUND:
-                                foreach (var meo in meos)
-                                    if (meo.meo_type == mt && meo.found == true)
-                                        meo_totals[(mt, ft)]++;
-                                break;
+            foreach (var meo in meos)
+            {
+                // ONLY COUNT MEOS THAT APPLY TO THE CURRENT SEED'S OPTIONS (SAME FILTER AS Total_By_Type)
+                if (!bl2.Options_Are_OK(meo.options))
+                    continue;
 
-                            case Found_Type.NOT_FOUND:
-                                foreach (var meo in meos)
-                                    if (meo.meo_type == mt && meo.found == false)
-                                        meo_totals[(mt, ft)]++;
-                                break;
+                MEO_Type mt = meo.meo_type;
+                if (mt == MEO_Type.Not_Set)
+                    continue;
 
-                            case Found_Type.EITHER:
-                                foreach (var meo in meos)
-                                    if (meo.meo_type == mt)
-                                        meo_totals[(mt, ft)]++;
-                                break;
-                        }
-                }
+                meo_totals[(mt, Found_Type.EITHER)]++;
+
+                if (meo.found)
+                    meo_totals[(mt, Found_Type.FOUND)]++;
+                else
+                    meo_totals[(mt, Found_Type.NOT_FOUND)]++;
+            }
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------

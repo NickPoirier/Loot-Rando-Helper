@@ -100,6 +100,7 @@
 
                 string name_and_item = line.Substring(meo_type_txt.Length + 2);
                 parts = name_and_item.Split(" - ", StringSplitOptions.RemoveEmptyEntries);
+
                 name = parts[0].Trim();
 
                 if (parts.Length > 1)

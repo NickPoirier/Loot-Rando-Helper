@@ -108,27 +108,22 @@ namespace BL2
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
-        public void Update_Area_Totals(bool reset = false)
+        public void Update_Area_Totals()
         {
-            total_missions = reset ? 0 : Total_By_Type(MEO_Type.Mission);
-            total_enemies  = reset ? 0 : Total_By_Type(MEO_Type.Enemy);
-            total_other    = reset ? 0 : Total_By_Type(MEO_Type.Other);
+            total_missions = Total_By_Type(MEO_Type.Mission);
+            total_enemies  = Total_By_Type(MEO_Type.Enemy);
+            total_other    = Total_By_Type(MEO_Type.Other);
+
+            // ALWAYS START FROM ZERO SO REPEATED CALLS NEVER DOUBLE COUNT
+            foreach (var key in area_totals.Keys.ToList())
+                area_totals[key] = 0;
 
             foreach (var area in areas)
             {
-                area.Update_Map_Totals(reset);
+                area.Update_Map_Totals();
 
-                for (int x = 0; x < 3; x++)
-                    for (int y = 0; y < 3; y++)
-                    {
-                        MEO_Type mt = (MEO_Type)x;
-                        Found_Type ft = (Found_Type)y;
-
-                        if (reset)
-                            area_totals[(mt, ft)] = 0;
-                        else
-                            area_totals[(mt, ft)] += area.map_totals[(mt, ft)];
-                    }
+                foreach (var key in area_totals.Keys.ToList())
+                    area_totals[key] += area.map_totals[key];
             }
         }
 
@@ -147,15 +142,25 @@ namespace BL2
         public string[] Get_Loot_Type_Details_Row(Loot_Type type)
         {
             int total_found = 0;
+            int total_allowed_by_options = 0;
+
+            // ONLY COUNT LOOT ENABLED BY THE CURRENT SEED'S OPTIONS (SEED AREAS)
             foreach (var loot in loot_lists[type])
+            {
+                if (!Options_Are_OK(loot.options))
+                    continue;
+
+                total_allowed_by_options++;
                 if (loot.found)
                     total_found++;
+            }
 
             return
             [
                 total_found.ToString(),
-                loot_lists[type].Count.ToString(),
-                ((decimal)total_found / (decimal)loot_lists[type].Count).ToString("P1")
+                total_allowed_by_options.ToString(),
+                total_allowed_by_options == 0 ? String.Empty : ((decimal)total_found / (decimal)total_allowed_by_options).ToString("P1"),
+                (total_allowed_by_options - total_found).ToString()
             ];
         }
 
@@ -194,15 +199,25 @@ namespace BL2
         {
             if (seed != null)
             {
-                Update_Area_Totals(true);
-
                 this.seed = seed;
 
-                if (!String.IsNullOrEmpty(seed.error_msg))
-                    return seed.error_msg;
-
+                // CLEAR ALL LINKS FROM ANY PREVIOUSLY LOADED SEED
                 for (int i = 0; i < loots.Count; i++)
                     loots[i].sources.Clear();
+
+                foreach (var area in areas)
+                    foreach (var map in area.maps)
+                        foreach (var meo in map.meos)
+                        {
+                            meo.seed_line = null;
+                            meo.loot = null;
+                        }
+
+                if (!String.IsNullOrEmpty(seed.error_msg))
+                {
+                    Update_Area_Totals();
+                    return seed.error_msg;
+                }
 
                 Loot? loot;
                 foreach (var seed_line in seed.all_seed_lines)
@@ -222,7 +237,7 @@ namespace BL2
                     foreach (var area in areas)
                     foreach (var map in area.maps)
                     foreach (var meo in map.meos)
-                        if (meo.name == seed_line.name)
+                        if (meo.name == seed_line.name && meo.type == seed_line.meo_type_txt)
                         {
                             // LINK SEED LINE TO BL2 MISSION / ENEMY / OTHER
                             seed_line.meo = meo;
@@ -252,13 +267,10 @@ namespace BL2
                         meo.map = map;
                         meo.Update_Values();
                     }
-
-                    map.Update_MEO_Totals();
                 }
-
-                area.Update_Map_Totals();
             }
 
+            // CASCADES DOWN THROUGH Area.Update_Map_Totals() AND Map.Update_MEO_Totals()
             Update_Area_Totals();
 
             foreach (var loot in loots)

@@ -94,15 +94,15 @@
             {
                 do
                 {
-                    rows.Add(new object[]
-                    {
+                    rows.Add(
+                    [
                         found,
                         hint,
                         name,
                         sources.Count > i ? sources[i].source      : String.Empty,
                         sources.Count > i ? sources[i].source_area : String.Empty,
                         options
-                    });
+                    ]);
 
                 } while (++i < sources.Count);
             }
@@ -120,8 +120,9 @@
             {
                 do
                 {
-                    rows.Add(new object[]
-                    {
+                    rows.Add(
+                    [
+                        false,
                         found,
                         Name(name_with_type),
                         short_type_txt,
@@ -131,7 +132,7 @@
                         sources.Count > i ? sources[i].meo.rate    : String.Empty,
                         hint,
                         options
-                    });
+                    ]);
 
                 } while (++i < sources.Count);
             }

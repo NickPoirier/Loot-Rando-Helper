@@ -36,27 +36,22 @@
         }
 
         // --------------------------------------------------------------------------------------------------------------------------------------------
-        public void Update_Map_Totals(bool reset = false)
+        public void Update_Map_Totals()
         {
-            total_missions = reset ? 0 : Total_By_Type(MEO_Type.Mission);
-            total_enemies  = reset ? 0 : Total_By_Type(MEO_Type.Enemy);
-            total_other    = reset ? 0 : Total_By_Type(MEO_Type.Other);
+            total_missions = Total_By_Type(MEO_Type.Mission);
+            total_enemies  = Total_By_Type(MEO_Type.Enemy);
+            total_other    = Total_By_Type(MEO_Type.Other);
+
+            // ALWAYS START FROM ZERO SO REPEATED CALLS NEVER DOUBLE COUNT
+            foreach (var key in map_totals.Keys.ToList())
+                map_totals[key] = 0;
 
             foreach (var map in maps)
             {
-                map.Update_MEO_Totals(reset);
+                map.Update_MEO_Totals();
 
-                for (int x = 0; x < 3; x++)
-                    for (int y = 0; y < 3; y++)
-                    {
-                        MEO_Type mt = (MEO_Type)x;
-                        Found_Type ft = (Found_Type)y;
-
-                        if (reset)
-                            map_totals[(mt, ft)] = 0;
-                        else
-                            map_totals[(mt, ft)] += map.meo_totals[(mt, ft)];
-                    }
+                foreach (var key in map_totals.Keys.ToList())
+                    map_totals[key] += map.meo_totals[key];
             }
         }
 
